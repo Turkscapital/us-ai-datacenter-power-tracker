@@ -1,0 +1,30 @@
+{
+  "dataset": "EIA average tested heat rates, natural gas, full load, weighted by net summer capacity",
+  "vintage": "2026-12-27",
+  "source": {
+    "name": "EIA Electric Power Annual, Table 8.2, average tested heat rates",
+    "date": "2026",
+    "url": "https://www.eia.gov/electricity/annual/html/epa_08_02.html"
+  },
+  "rows": [
+    {
+      "architecture": "Combined cycle",
+      "prime_mover": "Combined Cycle",
+      "heat_rate_btu_per_kwh": 7535,
+      "year": 2025
+    },
+    {
+      "architecture": "Gas turbine, including aero-derivative simple cycle as the closest published class",
+      "prime_mover": "Gas Turbine",
+      "heat_rate_btu_per_kwh": 10975,
+      "year": 2025
+    },
+    {
+      "architecture": "Reciprocating / internal combustion",
+      "prime_mover": "Internal Combustion",
+      "heat_rate_btu_per_kwh": 8853,
+      "year": 2025
+    }
+  ],
+  "fuel_cell_note": "EIA Table 8.2 does not publish a fuel-cell heat rate. The calculator leaves that heat rate for the user to enter."
+}

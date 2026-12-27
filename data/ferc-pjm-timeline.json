@@ -1,0 +1,83 @@
+{
+  "dataset": "FERC and PJM co-location and large-load timeline",
+  "vintage": "2026-12-27",
+  "rows": [
+    {
+      "date": "2024-11-01",
+      "actor": "FERC",
+      "docket": "ER24-2172-000 and ER24-2172-001",
+      "event": "FERC rejected amendments to the Susquehanna interconnection service agreement that would have increased co-located load from 300 MW to 480 MW.",
+      "source_url": "https://www.ferc.gov/sites/default/files/2024-11/20241101-3061_er24-2172-000.pdf"
+    },
+    {
+      "date": "2024-11-01",
+      "actor": "FERC",
+      "docket": "AD24-11-000",
+      "event": "FERC convened a technical conference on large loads co-located at generating facilities.",
+      "source_url": "https://www.ferc.gov/sites/default/files/2025-02/EL25-49-000.pdf"
+    },
+    {
+      "date": "2024-11-22",
+      "actor": "Constellation",
+      "docket": "EL25-20-000",
+      "event": "Constellation filed a complaint arguing that the PJM tariff lacked rules for generators seeking to serve co-located load.",
+      "source_url": "https://www.ferc.gov/sites/default/files/2025-02/EL25-49-000.pdf"
+    },
+    {
+      "date": "2025-02-20",
+      "actor": "FERC",
+      "docket": "EL25-49-000, AD24-11-000, EL25-20-000",
+      "event": "FERC instituted a Section 206 show-cause proceeding and consolidated it with the technical conference and the Constellation complaint.",
+      "source_url": "https://www.ferc.gov/news-events/news/ferc-orders-action-co-location-issues-related-data-centers-running-ai"
+    },
+    {
+      "date": "2025-12-18",
+      "actor": "FERC",
+      "docket": "EL25-49-000 et al.",
+      "event": "FERC found PJM's tariff unjust and unreasonable for co-located load and directed new transmission services, revised behind-the-meter generation rules, and compliance filings.",
+      "source_url": "https://www.ferc.gov/news-events/news/fact-sheet-ferc-directs-nations-largest-grid-operator-create-new-rules-embrace"
+    },
+    {
+      "date": "2026-02-23",
+      "actor": "PJM",
+      "docket": "ER26-1479-000 and EL25-49-000",
+      "event": "PJM submitted its 60-day compliance filing proposing Firm Contract Demand and Non-Firm Contract Demand transmission service for co-located load.",
+      "source_url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260223-el25-49-000.pdf"
+    },
+    {
+      "date": "2026-06-18",
+      "actor": "FERC",
+      "docket": "EL25-49-002 et al.",
+      "event": "FERC accepted PJM's compliance filing in part, set rates and terms for Interim NITS, Firm Contract Demand, and Non-Firm Contract Demand, and directed further compliance filings within 60 days.",
+      "source_url": "https://www.ferc.gov/sites/default/files/2026-06/EL25-49-002_0.pdf"
+    },
+    {
+      "date": "2026-08-17",
+      "actor": "PJM",
+      "docket": "ER26-1479-002",
+      "event": "PJM filed a partial compliance response to the June 18, 2026 order, including Interim NITS provisions and a proposed July 1, 2028 effective date for those Interim NITS provisions.",
+      "source_url": "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9832/20260817-er26-1479-002.pdf"
+    },
+    {
+      "date": "2026-11-16",
+      "actor": "PJM",
+      "docket": "ER27-531-000",
+      "event": "PJM filed tariff revisions for co-located load and large loads, including Contract Demand Transmission Service, and requested a March 16, 2027 effective date for specified co-location provisions.",
+      "source_url": "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9997/20261116-er27-531-000.pdf"
+    },
+    {
+      "date": "2026-12-10",
+      "actor": "ERCOT",
+      "docket": "Batch Zero verification",
+      "event": "ERCOT filed the Batch Zero Eligibility Verification and Audit Report: 344 large loads and 180,072 MW qualified.",
+      "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf"
+    },
+    {
+      "date": "2026-12-18",
+      "actor": "ERCOT",
+      "docket": "M-E121826-01",
+      "event": "ERCOT resumed approval-to-energize processing for verified Base Load large loads that meet Planning Guide Section 9.6.",
+      "source_url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01"
+    }
+  ]
+}

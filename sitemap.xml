@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc></url>
+  <url><loc>/methodology.html</loc></url>
+  <url><loc>/about.html</loc></url>
+  <url><loc>/data/regional-markets.json</loc></url>
+  <url><loc>/data/pjm-bra-clearing-prices.json</loc></url>
+  <url><loc>/data/pjm-load-forecast.json</loc></url>
+  <url><loc>/data/ercot-large-loads.json</loc></url>
+  <url><loc>/data/ferc-pjm-timeline.json</loc></url>
+  <url><loc>/data/eia-henry-hub-monthly.json</loc></url>
+</urlset>

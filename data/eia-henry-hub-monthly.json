@@ -1,0 +1,189 @@
+{
+  "dataset": "EIA Henry Hub monthly average spot price",
+  "vintage": "2026-12-27",
+  "unit": "USD per MMBtu",
+  "rows": [
+    {
+      "month": "2025-01",
+      "henry_hub_usd_per_mmbtu": 4.13,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2025-02",
+      "henry_hub_usd_per_mmbtu": 4.19,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2025-03",
+      "henry_hub_usd_per_mmbtu": 4.12,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2025-04",
+      "henry_hub_usd_per_mmbtu": 3.42,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2025-05",
+      "henry_hub_usd_per_mmbtu": 3.12,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2025-06",
+      "henry_hub_usd_per_mmbtu": 3.02,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2025-07",
+      "henry_hub_usd_per_mmbtu": 3.2,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2025-08",
+      "henry_hub_usd_per_mmbtu": 2.91,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2025-09",
+      "henry_hub_usd_per_mmbtu": 2.97,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2025-10",
+      "henry_hub_usd_per_mmbtu": 3.19,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2025-11",
+      "henry_hub_usd_per_mmbtu": 3.79,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2025-12",
+      "henry_hub_usd_per_mmbtu": 4.26,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2026-01",
+      "henry_hub_usd_per_mmbtu": 7.72,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2026-02",
+      "henry_hub_usd_per_mmbtu": 3.62,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2026-03",
+      "henry_hub_usd_per_mmbtu": 3.04,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2026-04",
+      "henry_hub_usd_per_mmbtu": 2.77,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2026-05",
+      "henry_hub_usd_per_mmbtu": 2.94,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2026-06",
+      "henry_hub_usd_per_mmbtu": 3.15,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2026-07",
+      "henry_hub_usd_per_mmbtu": 2.89,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2026-08",
+      "henry_hub_usd_per_mmbtu": 2.78,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2026-09",
+      "henry_hub_usd_per_mmbtu": 2.95,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2026-10",
+      "henry_hub_usd_per_mmbtu": 2.99,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    },
+    {
+      "month": "2026-11",
+      "henry_hub_usd_per_mmbtu": 3.03,
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly",
+      "source_url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm",
+      "release_date": "2026-12-23"
+    }
+  ],
+  "source": {
+    "name": "EIA Henry Hub Natural Gas Spot Price, monthly",
+    "date": "2026-12-23",
+    "url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDM.htm"
+  },
+  "steo_december_2026": {
+    "henry_hub_2025": 3.53,
+    "henry_hub_2026_projected": 3.42,
+    "henry_hub_2027_projected": 2.91,
+    "natural_gas_share_of_generation_pct": {
+      "2024": 42,
+      "2025": 40,
+      "2026": 40,
+      "2027": 39
+    },
+    "source": {
+      "name": "EIA Short-Term Energy Outlook, December 2026",
+      "date": "2026-12-08",
+      "url": "https://www.eia.gov/outlooks/steo/"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology | U.S. AI Data Center Power Tracker | Turks Capital Partners</title>
+  <meta name="description" content="Sources, vintages, formulas, and limits for the Turks Capital Partners data center power and behind-the-meter natural gas tracker.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="/methodology.html">
+  <meta property="og:title" content="Methodology | U.S. AI Data Center Power Tracker">
+  <meta property="og:description" content="Primary sources and calculator formulas for the Turks Capital Partners tracker.">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Methodology | U.S. AI Data Center Power Tracker">
+  <meta name="twitter:image" content="/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Lora:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/">
+        <img src="/logo.png" alt="TCP Turks Capital Partners" width="119" height="44">
+        <span class="brand-name">Turks Capital Partners</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="/">Tracker</a>
+        <a href="/about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" style="padding: 36px 0 48px;">
+    <p class="kicker">Methodology · vintage 27 December 2026</p>
+    <h1>Sources, formulas, and limits</h1>
+    <p>We compile this tracker from public primary sources. We do not interpolate missing regional statistics, and we do not treat a secondary summary as a substitute for the issuing agency.</p>
+
+    <h2>What the numbers are</h2>
+    <ul>
+      <li>PJM Base Residual Auction prices, cleared UCAP, and reserve margins come from PJM auction reports and results workbooks. The historical series through delivery year 2026/2027 follows Table 2 of the 22 July 2025 report. Delivery years 2027/2028 and 2028/2029 follow those auction reports.</li>
+      <li>PJM summer peaks and large-load adjustments come from the 2026 Long-Term Load Forecast tables posted with the 14 January 2026 report. Table B-9 was updated by PJM on 6 February 2026.</li>
+      <li>PJM generation-queue totals and the approximately 690-day cycle come from PJM’s interconnection queue update dated 18 November 2026.</li>
+      <li>ERCOT Batch Zero counts come from Table 1 of the 10 December 2026 verification report. The June 2026 large-load tracking figures come from ERCOT’s 29 July 2026 Senate testimony.</li>
+      <li>Henry Hub monthly averages come from EIA’s history table released 23 December 2026. Regional day-ahead power and gas snapshots come from EIA’s Daily Prices page dated 23 December 2026. EIA states that those spot prices are republished from SNL Energy.</li>
+      <li>Heat rates come from EIA Electric Power Annual Table 8.2, 2025 average tested heat rates.</li>
+      <li>Regulatory dates come from FERC orders, FERC notices, PJM filings, and ERCOT notices linked on the tracker.</li>
+    </ul>
+
+    <h2>What the numbers are not</h2>
+    <ul>
+      <li>The EIA daily snapshot is one delivery day. It is not an annual average wholesale price.</li>
+      <li>PJM’s generation interconnection queue is not a count of data-center load requests.</li>
+      <li>PJM Table B-9 and Table B-9b are load adjustments. PJM identifies data-center growth in the adjusted zones. The tables also include other named adjustments, including a voltage optimization program in DOM and port electrification in PS.</li>
+      <li>ERCOT’s June 2026 tracking total and the December 2026 Batch Zero qualified total measure different populations. We publish both, with dates.</li>
+      <li>The calculator’s LCOE is an engineering illustration. Capital cost, operating cost, and behind-the-meter development time are user inputs.</li>
+      <li>EIA Table 8.2 does not publish a fuel-cell heat rate, and it does not publish an aero-derivative-only heat rate. The simple-cycle preset uses the gas-turbine average and says so.</li>
+      <li>Eastern Gas South, Transco Zone 5, and Waha are named calculator presets. EIA’s 23 December 2026 daily snapshot does not publish those three hubs, so the calculator asks for a delivered price.</li>
+    </ul>
+
+    <h2>Calculator formulas</h2>
+    <pre class="formula">Annual MWh = MW × 8760 × capacity factor
+MMBtu/MWh = (Btu/kWh) / 1000
+MMBtu/year = Annual MWh × MMBtu/MWh
+MMBtu/day = MMBtu/year / 365
+Bcf/year = MMBtu/year / (1037 × 1000)
+Fuel $/MWh = MMBtu/MWh × gas $/MMBtu
+CRF = r(1+r)^n / ((1+r)^n − 1)
+Capital $/MWh = (capital $/kW × 1000 × CRF) / (8760 × capacity factor)
+Fixed O&amp;M $/MWh = (fixed $/kW-year × 1000) / (8760 × capacity factor)
+LCOE = fuel + variable O&amp;M + fixed O&amp;M + capital
+Capacity $/MWh = ($/MW-day × 365) / (8760 × capacity factor)
+Years saved = max(0, grid wait years − BTM years)</pre>
+
+    <h2>Citation</h2>
+    <p>Turks Capital Partners. “U.S. AI Data Center Power &amp; PJM Grid / Behind-the-Meter Natural Gas Tracker.” Dataset vintage 27 December 2026.</p>
+    <p>Firm pages: <a href="https://www.turkscapital.com/adam-hochfelder">Adam Hochfelder</a>, <a href="https://www.turkscapital.com/data-centers">data centers</a>, <a href="https://adamcraighochfelder.com">adamcraighochfelder.com</a>, <a href="https://adamhochfelder.net">adamhochfelder.net</a>, <a href="https://www.linkedin.com/company/turks-capital-partners/">LinkedIn</a>.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,219 @@
+{
+  "dataset": "PJM RTO summer peak forecast and large-load adjustments",
+  "vintage": "2026-12-27",
+  "rows": [
+    {
+      "year": 2026,
+      "rto_summer_peak_mw": 156373,
+      "adjustments_above_embedded_mw": 6403,
+      "total_load_associated_with_adjustments_mw": 11469,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2027,
+      "rto_summer_peak_mw": 160451,
+      "adjustments_above_embedded_mw": 10785,
+      "total_load_associated_with_adjustments_mw": 15856,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2028,
+      "rto_summer_peak_mw": 165567,
+      "adjustments_above_embedded_mw": 16242,
+      "total_load_associated_with_adjustments_mw": 21280,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2029,
+      "rto_summer_peak_mw": 171530,
+      "adjustments_above_embedded_mw": 22290,
+      "total_load_associated_with_adjustments_mw": 27361,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2030,
+      "rto_summer_peak_mw": 183008,
+      "adjustments_above_embedded_mw": 33707,
+      "total_load_associated_with_adjustments_mw": 38805,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2031,
+      "rto_summer_peak_mw": 191017,
+      "adjustments_above_embedded_mw": 41477,
+      "total_load_associated_with_adjustments_mw": 46638,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2032,
+      "rto_summer_peak_mw": 198915,
+      "adjustments_above_embedded_mw": 48772,
+      "total_load_associated_with_adjustments_mw": 53949,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2033,
+      "rto_summer_peak_mw": 206084,
+      "adjustments_above_embedded_mw": 55089,
+      "total_load_associated_with_adjustments_mw": 60258,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2034,
+      "rto_summer_peak_mw": 211882,
+      "adjustments_above_embedded_mw": 59889,
+      "total_load_associated_with_adjustments_mw": 65041,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2035,
+      "rto_summer_peak_mw": 216872,
+      "adjustments_above_embedded_mw": 63796,
+      "total_load_associated_with_adjustments_mw": 68968,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2036,
+      "rto_summer_peak_mw": 222106,
+      "adjustments_above_embedded_mw": 67370,
+      "total_load_associated_with_adjustments_mw": 72599,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2037,
+      "rto_summer_peak_mw": 228100,
+      "adjustments_above_embedded_mw": 71831,
+      "total_load_associated_with_adjustments_mw": 77020,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2038,
+      "rto_summer_peak_mw": 232653,
+      "adjustments_above_embedded_mw": 74809,
+      "total_load_associated_with_adjustments_mw": 79974,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2039,
+      "rto_summer_peak_mw": 235913,
+      "adjustments_above_embedded_mw": 76329,
+      "total_load_associated_with_adjustments_mw": 81519,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2040,
+      "rto_summer_peak_mw": 238817,
+      "adjustments_above_embedded_mw": 77450,
+      "total_load_associated_with_adjustments_mw": 82648,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2041,
+      "rto_summer_peak_mw": 241416,
+      "adjustments_above_embedded_mw": 78328,
+      "total_load_associated_with_adjustments_mw": 83601,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2042,
+      "rto_summer_peak_mw": 243853,
+      "adjustments_above_embedded_mw": 79123,
+      "total_load_associated_with_adjustments_mw": 84408,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2043,
+      "rto_summer_peak_mw": 246229,
+      "adjustments_above_embedded_mw": 79813,
+      "total_load_associated_with_adjustments_mw": 85120,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2044,
+      "rto_summer_peak_mw": 248498,
+      "adjustments_above_embedded_mw": 80496,
+      "total_load_associated_with_adjustments_mw": 85810,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2045,
+      "rto_summer_peak_mw": 250760,
+      "adjustments_above_embedded_mw": 81148,
+      "total_load_associated_with_adjustments_mw": 86503,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    },
+    {
+      "year": 2046,
+      "rto_summer_peak_mw": 253077,
+      "adjustments_above_embedded_mw": 81810,
+      "total_load_associated_with_adjustments_mw": 87186,
+      "source": "PJM 2026 Long-Term Load Forecast tables B-1, B-9, and B-9b",
+      "source_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx",
+      "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
+    }
+  ],
+  "notes": [
+    "Summer peak values are non-coincident unrestricted peaks from Table B-1.",
+    "Table B-9 adjustments above embedded were updated by PJM on 2026-02-06.",
+    "Table B-9 and B-9b are large-load adjustments. PJM states that adjusted zones include data-center growth. The tables are not a pure data-center census.",
+    "The 2025 forecast, cited separately, attributed about 30 GW of about 32 GW of peak-load growth from 2024 to 2030 to data centers."
+  ],
+  "sources": [
+    {
+      "name": "PJM 2026 Long-Term Load Forecast Report and tables",
+      "date": "2026-01-14",
+      "url": "https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf",
+      "tables_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx"
+    },
+    {
+      "name": "PJM Critical Issue Fast Path large-load problem statement",
+      "date": "2025-10-01",
+      "url": "https://www.pjm.com/-/media/DotCom/committees-groups/cifp-lla/2025/20251001/20251001-item-03---critical-issue-fast-path---large-load-additions---revised-problem-statement.pdf"
+    },
+    {
+      "name": "PJM 2025 Long-Term Load Forecast Report",
+      "date": "2025-01-24",
+      "url": "https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2025-load-report.pdf"
+    }
+  ]
+}

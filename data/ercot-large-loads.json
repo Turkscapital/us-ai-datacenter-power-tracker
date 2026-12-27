@@ -1,0 +1,77 @@
+{
+  "dataset": "ERCOT large-load interconnection figures",
+  "vintage": "2026-12-27",
+  "rows": [
+    {
+      "metric": "Qualified Batch Zero large loads",
+      "count": 344,
+      "mw": 180072,
+      "as_of": "2026-12-10",
+      "definition": "Large loads that passed Batch Zero eligibility verification, including energized large loads.",
+      "source": "ERCOT Batch Zero Eligibility Verification and Audit Report, Table 1",
+      "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf"
+    },
+    {
+      "metric": "Qualified Base Load",
+      "count": 208,
+      "mw": 72776,
+      "as_of": "2026-12-10",
+      "definition": "Sum of qualified Base Load pathways 9.2.1.1(1)(a) through (g) in Table 1.",
+      "source": "ERCOT Batch Zero Eligibility Verification and Audit Report, Table 1",
+      "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf"
+    },
+    {
+      "metric": "Qualified Studied Load",
+      "count": 136,
+      "mw": 107296,
+      "as_of": "2026-12-10",
+      "definition": "Studied load pathway 9.2.1.2(1).",
+      "source": "ERCOT Batch Zero Eligibility Verification and Audit Report, Table 1",
+      "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf"
+    },
+    {
+      "metric": "Disqualified Batch Zero large loads",
+      "count": 18,
+      "mw": 11237,
+      "as_of": "2026-12-10",
+      "definition": "12 Base Load and 6 Studied Load disqualifications in Table 1.",
+      "source": "ERCOT Batch Zero Eligibility Verification and Audit Report, Table 1",
+      "source_url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf"
+    },
+    {
+      "metric": "Large loads tracked, June 2026",
+      "count": "",
+      "mw": 474000,
+      "as_of": "2026-06",
+      "definition": "ERCOT Senate testimony states ERCOT is tracking approximately 474 GW of large loads seeking interconnection. The same deck's 2033 total is 474.7 GW.",
+      "source": "ERCOT Senate testimony, large load interconnection requests as of June 2026",
+      "source_url": "https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf"
+    },
+    {
+      "metric": "Data-center share of June 2026 large-load tracking",
+      "count": "",
+      "mw": 420812,
+      "as_of": "2026-06",
+      "definition": "Data centers were 90.2% of tracked large-load MW, labeled 420,812 MW.",
+      "source": "ERCOT Senate testimony, large load interconnection requests as of June 2026",
+      "source_url": "https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "name": "ERCOT Batch Zero Eligibility Verification and Audit Report, Table 1",
+      "date": "2026-12-10",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf"
+    },
+    {
+      "name": "ERCOT Senate testimony, large load interconnection requests as of June 2026",
+      "date": "2026-07-29",
+      "url": "https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf"
+    },
+    {
+      "name": "ERCOT Market Notice M-E121826-01",
+      "date": "2026-12-18",
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01"
+    }
+  ]
+}

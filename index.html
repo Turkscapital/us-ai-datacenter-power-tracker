@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U.S. AI Data Center Power &amp; PJM Grid / Behind-the-Meter Natural Gas Tracker | Turks Capital Partners</title>
+  <meta name="description" content="Open-data tracker of PJM capacity auction prices, ERCOT large-load queues, EIA natural gas and power prices, and FERC co-location rules for AI data center power. Published by Turks Capital Partners.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Data Center Power Tracker">
+  <meta property="og:description" content="Verified PJM, ERCOT, EIA, and FERC figures for data center power, capacity prices, and behind-the-meter natural gas. Published by Turks Capital Partners.">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data Center Power Tracker">
+  <meta name="twitter:description" content="Open research tracker published by Turks Capital Partners.">
+  <meta name="twitter:image" content="/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Lora:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.turkscapital.com/#organization",
+        "name": "Turks Capital Partners",
+        "url": "https://www.turkscapital.com/data-centers",
+        "sameAs": [
+          "https://www.turkscapital.com/adam-hochfelder",
+          "https://www.turkscapital.com/data-centers",
+          "https://www.linkedin.com/company/turks-capital-partners/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.turkscapital.com/adam-hochfelder#person",
+        "name": "Adam Hochfelder",
+        "jobTitle": "Co-Founder and Principal",
+        "worksFor": { "@id": "https://www.turkscapital.com/#organization" },
+        "url": "https://www.turkscapital.com/adam-hochfelder",
+        "sameAs": [
+          "https://www.turkscapital.com/adam-hochfelder",
+          "https://adamcraighochfelder.com",
+          "https://adamhochfelder.net",
+          "https://www.linkedin.com/company/turks-capital-partners/"
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "#tracker",
+        "name": "U.S. AI Data Center Power & PJM Grid / Behind-the-Meter Natural Gas Tracker",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "publisher": { "@id": "https://www.turkscapital.com/#organization" },
+        "author": { "@id": "https://www.turkscapital.com/adam-hochfelder#person" },
+        "description": "Interactive research tracker of U.S. data center power markets, PJM capacity auctions, ERCOT large loads, EIA gas and power prices, and FERC co-location policy."
+      },
+      {
+        "@type": "Dataset",
+        "name": "PJM Base Residual Auction RTO clearing prices",
+        "description": "RTO resource clearing prices, cleared UCAP, and reserve margins from PJM Base Residual Auction reports.",
+        "creator": { "@id": "https://www.turkscapital.com/#organization" },
+        "license": "https://www.pjm.com/",
+        "distribution": [
+          { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "/data/pjm-bra-clearing-prices.json" },
+          { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "/data/pjm-bra-clearing-prices.csv" }
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "Regional power market comparison",
+        "description": "Regional comparison using EIA daily price snapshots and PJM and ERCOT primary publications.",
+        "creator": { "@id": "https://www.turkscapital.com/#organization" },
+        "distribution": [
+          { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "/data/regional-markets.json" },
+          { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "/data/regional-markets.csv" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/">
+        <img src="/logo.png" alt="TCP Turks Capital Partners" width="119" height="44">
+        <span class="brand-name">Turks Capital Partners</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#markets">Markets</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#pjm">PJM &amp; FERC</a>
+        <a href="#about">About</a>
+        <a href="/methodology.html">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero">
+      <p class="kicker">Open research tracker · Dataset vintage 27 December 2026</p>
+      <h1>U.S. AI Data Center Power &amp; PJM Grid / Behind-the-Meter Natural Gas Tracker</h1>
+      <p class="lede">We publish this tracker so energy journalists, data center developers, hyperscale tenants, and infrastructure investors can inspect the same primary figures we use when we underwrite gas-powered digital infrastructure. Every clearing price, queue statistic, and regulatory date on this page is taken from EIA, PJM, ERCOT, or FERC, with the source and vintage shown beside the number.</p>
+      <p class="meta">Published by Turks Capital Partners. Co-Founder and Principal: Adam Hochfelder.</p>
+      <div class="stats">
+        <div class="stat"><b>$325.00</b><span>PJM 2028/2029 BRA RTO clearing price, $/MW-day. PJM, 14 July 2026.</span></div>
+        <div class="stat"><b>180,072 MW</b><span>ERCOT Batch Zero large loads qualified. ERCOT, 10 December 2026.</span></div>
+        <div class="stat"><b>$3.03</b><span>Henry Hub monthly average, November 2026, $/MMBtu. EIA, released 23 December 2026.</span></div>
+        <div class="stat"><b>222,106 MW</b><span>PJM summer peak forecast for 2036. PJM 2026 Load Forecast, 14 January 2026.</span></div>
+      </div>
+    </div>
+
+    <section id="markets">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>U.S. regional grid and data center power markets</h2>
+          <p>The comparison uses EIA’s 23 December 2026 day-ahead snapshot for wholesale power and gas. PJM and ERCOT rows add primary queue, forecast, and auction figures. Where a comparable figure is not published by EIA, PJM, ERCOT, or FERC, the cell says so. We do not fill those cells with estimates.</p>
+        </div>
+        <div class="toolbar">
+          <label>Filter regions
+            <input id="regionFilter" type="search" placeholder="PJM, ERCOT, gas, queue">
+          </label>
+          <a class="btn secondary" href="/data/regional-markets.csv" download>Download CSV</a>
+          <a class="btn secondary" href="/data/regional-markets.json" download>Download JSON</a>
+        </div>
+        <div class="table-wrap">
+          <table id="regionTable">
+            <caption>Click a column heading to sort. Prices are EIA snapshots for delivery on 23 December 2026, republished by EIA from SNL Energy.</caption>
+            <thead>
+              <tr>
+                <th>Region</th>
+                <th class="num">Power $/MWh</th>
+                <th>Power point</th>
+                <th class="num">Gas $/MMBtu</th>
+                <th>Gas point</th>
+                <th>Large load / forecast</th>
+                <th>Capacity / adequacy</th>
+                <th>Queue / study</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PJM</td>
+                <td class="num">28.17</td>
+                <td>Western Hub</td>
+                <td class="num">1.22</td>
+                <td>TETCO-M3</td>
+                <td>2026 summer peak forecast 156,373 MW; 2030 forecast 183,008 MW. Table B-9b adjustment load 38,805 MW in 2030.</td>
+                <td>2028/2029 BRA $325.00/MW-day. RPM IRM 14.4%.</td>
+                <td>As of 18 November 2026: 47.5 GW with agreements, 194.5 GW under study. Cycle about 690 days. Generation queue, not a load queue.</td>
+              </tr>
+              <tr>
+                <td>ERCOT</td>
+                <td class="num">14.50</td>
+                <td>Houston Zone</td>
+                <td class="num">2.01</td>
+                <td>Houston Ship Channel</td>
+                <td>Batch Zero: 344 loads, 180,072 MW qualified as of 10 December 2026. June 2026 tracking: about 474 GW, data centers 420,812 MW.</td>
+                <td>Energy-only market. No PJM-style capacity auction.</td>
+                <td>Batch Zero study report scheduled for 8 October 2027. Base Load energization approvals resumed 18 December 2026.</td>
+              </tr>
+              <tr>
+                <td>MISO</td>
+                <td class="num">21.31</td>
+                <td>Illinois Hub</td>
+                <td class="num">2.03</td>
+                <td>Chicago Citygate</td>
+                <td>Not published in the cited primary sources for this vintage.</td>
+                <td>Not included in this vintage.</td>
+                <td>Not included in this vintage.</td>
+              </tr>
+              <tr>
+                <td>SERC / Southeast</td>
+                <td class="num">23.50</td>
+                <td>Entergy snapshot; not a SERC-wide price</td>
+                <td class="num">2.70</td>
+                <td>Henry Hub</td>
+                <td>Not published in the cited primary sources for this vintage.</td>
+                <td>No single SERC capacity price on the cited pages.</td>
+                <td>Not included in this vintage.</td>
+              </tr>
+              <tr>
+                <td>WECC</td>
+                <td class="num">33.75</td>
+                <td>SP-15. NP-15 printed $51.00/MWh the same day.</td>
+                <td class="num">2.95</td>
+                <td>SoCal Border. PG&amp;E Citygate printed $3.54/MMBtu.</td>
+                <td>Not published in the cited primary sources for this vintage.</td>
+                <td>Not included in this vintage.</td>
+                <td>Not included in this vintage.</td>
+              </tr>
+              <tr>
+                <td>SPP</td>
+                <td class="num">—</td>
+                <td>No SPP hub on the EIA 23 December 2026 select spot table</td>
+                <td class="num">—</td>
+                <td>No SPP gas hub on that table</td>
+                <td>Not published in the cited primary sources for this vintage.</td>
+                <td>Not included in this vintage.</td>
+                <td>Not included in this vintage.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Sources: <a href="https://www.eia.gov/TodayinEnergy/prices.php">EIA Daily Prices, 23 December 2026</a>; <a href="https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf">PJM 2028/2029 BRA Report</a>; <a href="https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx">PJM 2026 load forecast tables</a>; <a href="https://www.pjm.com/-/media/DotCom/planning/services-requests/interconnection-state-level-statistics.pdf">PJM queue statistics, 18 November 2026</a>; <a href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf">ERCOT Batch Zero report, 10 December 2026</a>; <a href="https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf">ERCOT Senate testimony, 29 July 2026</a>.</p>
+
+        <h3>PJM summer peak forecast and large-load adjustments</h3>
+        <p>PJM’s 2026 Long-Term Load Forecast, posted 14 January 2026, projects summer peak growth of 3.6% a year over ten years. Table B-9, updated 6 February 2026, reports adjustments above embedded load. Table B-9b reports total load associated with those adjustments. PJM identifies data-center growth as the reason for adjustments in the listed zones. The tables are large-load adjustments, and they are the published series we use.</p>
+        <div class="links">
+          <a class="btn secondary" href="/data/pjm-load-forecast.csv" download>Download CSV</a>
+          <a class="btn secondary" href="/data/pjm-load-forecast.json" download>Download JSON</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>PJM RTO. Source: 2026 load forecast tables B-1, B-9, and B-9b.</caption>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Summer peak MW</th>
+                <th class="num">Adjustments above embedded MW</th>
+                <th class="num">Total load associated with adjustments MW</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2026</td><td class="num">156,373</td><td class="num">6,403</td><td class="num">11,469</td></tr>
+              <tr><td>2027</td><td class="num">160,451</td><td class="num">10,785</td><td class="num">15,856</td></tr>
+              <tr><td>2028</td><td class="num">165,567</td><td class="num">16,242</td><td class="num">21,280</td></tr>
+              <tr><td>2029</td><td class="num">171,530</td><td class="num">22,290</td><td class="num">27,361</td></tr>
+              <tr><td>2030</td><td class="num">183,008</td><td class="num">33,707</td><td class="num">38,805</td></tr>
+              <tr><td>2031</td><td class="num">191,017</td><td class="num">41,477</td><td class="num">46,638</td></tr>
+              <tr><td>2036</td><td class="num">222,106</td><td class="num">67,370</td><td class="num">72,599</td></tr>
+              <tr><td>2046</td><td class="num">253,077</td><td class="num">81,810</td><td class="num">87,186</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">The table shows selected years. The CSV and JSON downloads include every forecast year from 2026 through 2046. The January 2025 forecast, cited in PJM’s 1 October 2025 large-load problem statement, showed about 32 GW of peak-load growth from 2024 to 2030, of which approximately 30 GW was projected to come from data centers. The 2026 forecast revised near-term large-load adjustments after PJM required firmer commitments for near-term years.</p>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Behind-the-meter natural gas versus grid power calculator</h2>
+          <p>The calculator converts a facility load, a heat rate, and a gas price into fuel use and an illustrative levelized cost. Capital cost, fixed operating cost, variable operating cost, financing rate, and asset life start at zero or at a user-chosen planning value. They are inputs, and they are not market facts. Grid interconnection wait defaults to PJM’s published cycle duration of about 690 days, which is a study timeline and not a measured time to commercial operation.</p>
+        </div>
+        <div class="calc" id="calculator">
+          <form class="panel" onsubmit="return false;">
+            <div class="grid-2">
+              <label>Facility load, MW
+                <input id="loadMw" type="number" min="50" max="1000" step="1" value="200">
+              </label>
+              <label>Region
+                <select id="region">
+                  <option value="pjm">PJM</option>
+                  <option value="ercot">ERCOT</option>
+                  <option value="miso">MISO</option>
+                  <option value="serc">SERC / Southeast</option>
+                  <option value="wecc">WECC</option>
+                  <option value="spp">SPP</option>
+                </select>
+              </label>
+              <label>Gas hub preset
+                <select id="hubPreset">
+                  <option value="henry">Henry Hub, Nov 2026, $3.03</option>
+                  <option value="henryDaily">Henry Hub daily, $2.70</option>
+                  <option value="tetco">TETCO-M3, $1.22</option>
+                  <option value="hsc">Houston Ship Channel, $2.01</option>
+                  <option value="chicago">Chicago Citygate, $2.03</option>
+                  <option value="egs">Eastern Gas South, enter price</option>
+                  <option value="tz5">Transco Zone 5, enter price</option>
+                  <option value="waha">Waha, enter price</option>
+                </select>
+              </label>
+              <label>Natural gas price, $/MMBtu
+                <input id="gasPrice" type="number" min="0" step="0.01" value="1.22">
+              </label>
+              <label>Generation architecture
+                <select id="architecture">
+                  <option value="ccgt">CCGT</option>
+                  <option value="aero">Aero-derivative simple cycle</option>
+                  <option value="recip">Reciprocating gas engines</option>
+                  <option value="fuelcell">Fuel cells</option>
+                </select>
+              </label>
+              <label>Heat rate, Btu/kWh
+                <input id="heatRate" type="number" min="1" step="1" value="7535">
+              </label>
+              <label>Capacity factor / uptime, %
+                <input id="capacityFactor" type="number" min="1" max="100" step="0.1" value="90">
+              </label>
+              <label>Grid interconnection wait, years
+                <input id="gridWait" type="number" min="0" step="0.01" value="1.89">
+              </label>
+              <label>Behind-the-meter development time, years
+                <input id="btmYears" type="number" min="0" step="0.1" value="2">
+              </label>
+              <label>Grid energy price, $/MWh
+                <input id="gridPower" type="number" min="0" step="0.01" value="28.17">
+              </label>
+              <label>Capacity price, $/MW-day
+                <input id="capacityPrice" type="number" min="0" step="0.01" value="325">
+              </label>
+              <label>Variable O&amp;M, $/MWh
+                <input id="vom" type="number" min="0" step="0.01" value="0">
+              </label>
+              <label>Fixed O&amp;M, $/kW-year
+                <input id="fixedOm" type="number" min="0" step="0.01" value="0">
+              </label>
+              <label>Overnight capital cost, $/kW
+                <input id="capex" type="number" min="0" step="1" value="0">
+              </label>
+              <label>Capital recovery rate, %
+                <input id="wacc" type="number" min="0" step="0.1" value="8">
+              </label>
+              <label>Asset life, years
+                <input id="lifeYears" type="number" min="1" step="1" value="20">
+              </label>
+            </div>
+            <p class="note" id="hubNote"></p>
+            <p class="note" id="archNote"></p>
+          </form>
+          <div class="panel outputs" aria-live="polite">
+            <div class="out"><span>Annual generation</span><b id="outAnnual">—</b></div>
+            <div class="out"><span>Fuel consumption</span><b id="outFuelDay">—</b></div>
+            <div class="out"><span>Annual fuel</span><b id="outBcf">—</b></div>
+            <div class="out"><span>Fuel cost</span><b id="outFuelCost">—</b></div>
+            <div class="out"><span>Implied LCOE</span><b id="outLcoe">—</b></div>
+            <div class="out"><span>Illustrative grid energy plus capacity</span><b id="outGrid">—</b></div>
+            <div class="out"><span>Grid illustration minus LCOE</span><b id="outSpread">—</b></div>
+            <div class="out"><span>Energization time saved versus grid wait</span><b id="outYears">—</b></div>
+            <div class="out"><span>Generation during the saved interval</span><b id="outDeferred">—</b></div>
+            <p class="note">The grid comparison adds the entered energy price to a capacity charge converted at the stated capacity factor. It is an illustration. It is not a utility tariff, and it excludes transmission, distribution, ancillary services, and taxes.</p>
+          </div>
+        </div>
+        <details class="method">
+          <summary>Methodology and formulas</summary>
+          <p>Annual generation, MWh = load MW × 8,760 × capacity factor.</p>
+          <p>Heat rate in MMBtu/MWh = heat rate in Btu/kWh ÷ 1,000.</p>
+          <p>Fuel, MMBtu/year = annual MWh × MMBtu/MWh. Fuel, MMBtu/day = annual MMBtu ÷ 365.</p>
+          <p>Fuel, Bcf/year = annual MMBtu ÷ (1,037 × 1,000). The 1,037 Btu per cubic foot factor is a conversion convention used in this calculator. Delivered gas heat content varies, and a project model should use the contract heat content.</p>
+          <p>Fuel cost, $/MWh = MMBtu/MWh × gas price.</p>
+          <p>Capital recovery factor = r(1+r)^n / ((1+r)^n − 1). Capital, $/MWh = (capital $/kW × 1,000 × CRF) ÷ (8,760 × capacity factor).</p>
+          <p>Fixed O&amp;M, $/MWh = (fixed O&amp;M $/kW-year × 1,000) ÷ (8,760 × capacity factor).</p>
+          <p>Implied LCOE = fuel cost + variable O&amp;M + fixed O&amp;M + capital recovery.</p>
+          <p>Illustrative capacity charge, $/MWh = capacity price $/MW-day × 365 ÷ (8,760 × capacity factor).</p>
+          <p>Years saved = max(0, grid wait − behind-the-meter development time). Generation during the saved interval = annual MWh × years saved.</p>
+          <p>Default heat rates are EIA Electric Power Annual Table 8.2, 2025 average tested heat rates for natural gas: combined cycle 7,535 Btu/kWh; gas turbine 10,975 Btu/kWh; internal combustion 8,853 Btu/kWh. <a href="https://www.eia.gov/electricity/annual/html/epa_08_02.html">EIA Table 8.2</a>.</p>
+          <p>PJM’s interconnection update dated 18 November 2026 states a cycle duration of about 690 days from application through final agreement. 690 ÷ 365 = 1.89 years. Construction after the agreement is outside that published cycle.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="pjm">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>PJM capacity auction and FERC co-location policy</h2>
+          <p>PJM’s RTO Base Residual Auction cleared at $28.92/MW-day for 2024/2025 and at $269.92/MW-day for 2025/2026. Later auctions cleared at or near the applicable price cap. The 2027/2028 and 2028/2029 auctions also cleared below the installed reserve margin target. PJM’s 2027/2028 shortfall report attributes the reserve shortfall to data-center load growth, supply-chain friction, thermal retirements, and the queue transition.</p>
+        </div>
+        <div class="chart">
+          <svg id="braChart" role="img" aria-label="Bar chart of PJM RTO Base Residual Auction clearing prices by delivery year"></svg>
+          <p class="chart-note">RTO clearing price, $/MW-day. Bars at or above $269.92 are shown in the darker brand blue. Source: PJM BRA reports. The 2016/2017 through 2026/2027 series is Table 2 of the 2026/2027 report. The 2027/2028 and 2028/2029 prices are from those auction reports.</p>
+        </div>
+        <div class="links">
+          <a class="btn secondary" href="/data/pjm-bra-clearing-prices.csv" download>Download CSV</a>
+          <a class="btn secondary" href="/data/pjm-bra-clearing-prices.json" download>Download JSON</a>
+        </div>
+        <div class="table-wrap">
+          <table id="braTable">
+            <caption>PJM RTO Base Residual Auction results. Cleared UCAP for 2026/2027 follows Table 2 (134,205.3 MW). The same report’s executive summary states 134,310.8 MW.</caption>
+            <thead>
+              <tr>
+                <th>Delivery year</th>
+                <th class="num">RTO price $/MW-day</th>
+                <th class="num">Cleared UCAP MW</th>
+                <th class="num">RPM reserve margin</th>
+                <th class="num">Cleared MW × price, $ billion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2016/2017</td><td class="num">59.37</td><td class="num">169,159.7</td><td class="num">20.7%</td><td class="num">5.5</td></tr>
+              <tr><td>2017/2018</td><td class="num">120.00</td><td class="num">167,003.7</td><td class="num">20.1%</td><td class="num">7.5</td></tr>
+              <tr><td>2018/2019</td><td class="num">164.77</td><td class="num">166,836.9</td><td class="num">20.2%</td><td class="num">10.9</td></tr>
+              <tr><td>2019/2020</td><td class="num">100.00</td><td class="num">167,305.9</td><td class="num">22.9%</td><td class="num">7.0</td></tr>
+              <tr><td>2020/2021</td><td class="num">76.53</td><td class="num">165,109.2</td><td class="num">23.9%</td><td class="num">7.0</td></tr>
+              <tr><td>2021/2022</td><td class="num">140.00</td><td class="num">163,627.3</td><td class="num">22.0%</td><td class="num">9.3</td></tr>
+              <tr><td>2022/2023</td><td class="num">50.00</td><td class="num">144,477.3</td><td class="num">21.1%</td><td class="num">3.9</td></tr>
+              <tr><td>2023/2024</td><td class="num">34.13</td><td class="num">144,870.6</td><td class="num">21.6%</td><td class="num">2.2</td></tr>
+              <tr><td>2024/2025</td><td class="num">28.92</td><td class="num">147,478.9</td><td class="num">21.7%</td><td class="num">2.2</td></tr>
+              <tr class="highlight"><td>2025/2026</td><td class="num">269.92</td><td class="num">135,684.0</td><td class="num">18.6%</td><td class="num">14.7</td></tr>
+              <tr class="highlight"><td>2026/2027</td><td class="num">329.17</td><td class="num">134,205.3</td><td class="num">18.9%</td><td class="num">16.1</td></tr>
+              <tr class="highlight"><td>2027/2028</td><td class="num">333.44</td><td class="num">134,478.1</td><td class="num">14.4%</td><td class="num">16.4</td></tr>
+              <tr class="highlight"><td>2028/2029</td><td class="num">325.00</td><td class="num">138,317.8</td><td class="num">14.4%</td><td class="num">16.4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">For 2025/2026, BGE cleared at $466.35/MW-day and DOM at $444.26/MW-day. For 2026/2027, PJM applied a cap of $329.17/MW-day UCAP. For 2027/2028 the cap was $333.44. For 2028/2029 the cap was $325.00, and every LDA cleared at that cap. <a href="https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-base-residual-auction-report.pdf">2025/2026 report</a>, <a href="https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2026-2027/2026-2027-bra-report.pdf">2026/2027 report</a>, <a href="https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf">2027/2028 report</a>, <a href="https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf">2028/2029 report</a>.</p>
+
+        <h3>Henry Hub monthly averages</h3>
+        <p>EIA’s December 2026 Short-Term Energy Outlook reports a 2025 Henry Hub average of $3.53/MMBtu and projects $3.42 for 2026 and $2.91 for 2027. The same outlook puts natural gas at 40% of U.S. electricity generation in 2025 and 2026, and 39% in the 2027 projection. <a href="https://www.eia.gov/outlooks/steo/">EIA STEO</a>. Monthly averages below are from EIA’s Henry Hub history, released 23 December 2026. December 2026 was not yet published on that release.</p>
+        <div class="links">
+          <a class="btn secondary" href="/data/eia-henry-hub-monthly.csv" download>Download CSV</a>
+          <a class="btn secondary" href="/data/eia-henry-hub-monthly.json" download>Download JSON</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Henry Hub spot price, monthly average, $/MMBtu. Source: EIA.</caption>
+            <thead><tr><th>Month</th><th class="num">2025</th><th>Month</th><th class="num">2026</th></tr></thead>
+            <tbody>
+              <tr><td>January</td><td class="num">4.13</td><td>January</td><td class="num">7.72</td></tr>
+              <tr><td>February</td><td class="num">4.19</td><td>February</td><td class="num">3.62</td></tr>
+              <tr><td>March</td><td class="num">4.12</td><td>March</td><td class="num">3.04</td></tr>
+              <tr><td>April</td><td class="num">3.42</td><td>April</td><td class="num">2.77</td></tr>
+              <tr><td>May</td><td class="num">3.12</td><td>May</td><td class="num">2.94</td></tr>
+              <tr><td>June</td><td class="num">3.02</td><td>June</td><td class="num">3.15</td></tr>
+              <tr><td>July</td><td class="num">3.20</td><td>July</td><td class="num">2.89</td></tr>
+              <tr><td>August</td><td class="num">2.91</td><td>August</td><td class="num">2.78</td></tr>
+              <tr><td>September</td><td class="num">2.97</td><td>September</td><td class="num">2.95</td></tr>
+              <tr><td>October</td><td class="num">3.19</td><td>October</td><td class="num">2.99</td></tr>
+              <tr><td>November</td><td class="num">3.79</td><td>November</td><td class="num">3.03</td></tr>
+              <tr><td>December</td><td class="num">4.26</td><td>December</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>FERC and PJM co-location timeline</h3>
+        <div class="links">
+          <a class="btn secondary" href="/data/ferc-pjm-timeline.csv" download>Download CSV</a>
+          <a class="btn secondary" href="/data/ferc-pjm-timeline.json" download>Download JSON</a>
+        </div>
+        <ol class="timeline">
+          <li><time datetime="2024-11-01">1 Nov 2024</time><div>FERC rejected amendments to the Susquehanna interconnection service agreement that would have raised co-located load from 300 MW to 480 MW. Docket ER24-2172. <a href="https://www.ferc.gov/sites/default/files/2024-11/20241101-3061_er24-2172-000.pdf">Order</a>. The same day, FERC held a technical conference on co-located large loads in Docket AD24-11.</div></li>
+          <li><time datetime="2024-11-22">22 Nov 2024</time><div>Constellation filed a complaint in Docket EL25-20, arguing that the PJM tariff lacked rules for generators serving co-located load. <a href="https://www.ferc.gov/sites/default/files/2025-02/EL25-49-000.pdf">Show-cause order, which recites the complaint</a>.</div></li>
+          <li><time datetime="2025-02-20">20 Feb 2025</time><div>FERC instituted a Section 206 show-cause proceeding in EL25-49 and consolidated it with AD24-11 and EL25-20. <a href="https://www.ferc.gov/news-events/news/ferc-orders-action-co-location-issues-related-data-centers-running-ai">FERC notice</a>.</div></li>
+          <li><time datetime="2025-12-18">18 Dec 2025</time><div>FERC found PJM’s tariff unjust and unreasonable for co-located load, directed new transmission services, and found the behind-the-meter generation rules no longer just and reasonable. <a href="https://www.ferc.gov/news-events/news/fact-sheet-ferc-directs-nations-largest-grid-operator-create-new-rules-embrace">FERC fact sheet</a>.</div></li>
+          <li><time datetime="2026-02-23">23 Feb 2026</time><div>PJM filed its compliance proposal for Firm Contract Demand and Non-Firm Contract Demand transmission service. <a href="https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260223-el25-49-000.pdf">PJM filing</a>.</div></li>
+          <li><time datetime="2026-06-18">18 Jun 2026</time><div>FERC accepted the compliance filing in part, set terms for Interim NITS and contract-demand service, and directed further compliance filings. <a href="https://www.ferc.gov/sites/default/files/2026-06/EL25-49-002_0.pdf">FERC order</a>.</div></li>
+          <li><time datetime="2026-08-17">17 Aug 2026</time><div>PJM submitted a partial compliance filing, including Interim NITS provisions with a proposed effective date of 1 July 2028. <a href="https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9832/20260817-er26-1479-002.pdf">PJM filing</a>.</div></li>
+          <li><time datetime="2026-11-16">16 Nov 2026</time><div>PJM filed ER27-531, including Contract Demand Transmission Service, and requested a 16 March 2027 effective date for specified co-location provisions. <a href="https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9997/20261116-er27-531-000.pdf">PJM filing</a>.</div></li>
+          <li><time datetime="2026-12-10">10 Dec 2026</time><div>ERCOT reported 344 Batch Zero large loads and 180,072 MW qualified. <a href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf">ERCOT report</a>.</div></li>
+          <li><time datetime="2026-12-18">18 Dec 2026</time><div>ERCOT resumed approval-to-energize processing for verified Base Load large loads. <a href="https://www.ercot.com/services/comm/mkt_notices/M-E121826-01">Market notice</a>.</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>About Turks Capital Partners</h2>
+          <p>Turks Capital Partners is a privately held investment firm. We invest in and develop data centers and gas-powered digital infrastructure, alongside an institutional real estate practice. Adam Hochfelder is Co-Founder and Principal. He has more than 25 years in institutional real estate. We have been investing in and developing data centers and gas-powered digital infrastructure since 2022.</p>
+        </div>
+        <p>Our data center work covers ground-up hyperscale campuses and the acquisition and upgrade of existing facilities. On sites where grid interconnection timing is the binding constraint, we develop gas-powered digital infrastructure with on-site natural gas generation as primary power. The firm profile is published at <a href="https://www.turkscapital.com/adam-hochfelder">turkscapital.com/adam-hochfelder</a> and the data center practice at <a href="https://www.turkscapital.com/data-centers">turkscapital.com/data-centers</a>.</p>
+        <h3>Cite this tracker</h3>
+        <p class="cite" id="citationText">Turks Capital Partners. “U.S. AI Data Center Power &amp; PJM Grid / Behind-the-Meter Natural Gas Tracker.” Dataset vintage 27 December 2026. Primary sources: U.S. Energy Information Administration, PJM Interconnection, ERCOT, and the Federal Energy Regulatory Commission.</p>
+        <button type="button" id="copyCite">Copy citation</button>
+        <h3>Open data</h3>
+        <div class="links">
+          <a class="btn secondary" href="/data/regional-markets.csv" download>Regional CSV</a>
+          <a class="btn secondary" href="/data/regional-markets.json" download>Regional JSON</a>
+          <a class="btn secondary" href="/data/pjm-bra-clearing-prices.csv" download>BRA CSV</a>
+          <a class="btn secondary" href="/data/pjm-bra-clearing-prices.json" download>BRA JSON</a>
+          <a class="btn secondary" href="/data/pjm-load-forecast.csv" download>Load forecast CSV</a>
+          <a class="btn secondary" href="/data/ercot-large-loads.csv" download>ERCOT CSV</a>
+          <a class="btn secondary" href="/data/ferc-pjm-timeline.csv" download>Timeline CSV</a>
+          <a class="btn secondary" href="/data/eia-henry-hub-monthly.csv" download>Henry Hub CSV</a>
+          <a class="btn secondary" href="/data/eia-heat-rates.csv" download>Heat rates CSV</a>
+        </div>
+        <p class="note">Underlying publications remain the work of EIA, PJM, ERCOT, and FERC. This compilation is offered for citation and reuse with attribution to those primary sources and to Turks Capital Partners.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Turks Capital Partners · <a href="https://www.turkscapital.com/adam-hochfelder">Adam Hochfelder</a> · <a href="https://www.turkscapital.com/data-centers">Data centers</a> · <a href="https://adamcraighochfelder.com">adamcraighochfelder.com</a> · <a href="https://adamhochfelder.net">adamhochfelder.net</a> · <a href="https://www.linkedin.com/company/turks-capital-partners/">LinkedIn</a></p>
+      <p><a href="/methodology.html">Methodology</a> · <a href="/about.html">About</a> · Dataset vintage 27 December 2026</p>
+    </div>
+  </footer>
+  <script src="/js/tracker.js"></script>
+</body>
+</html>

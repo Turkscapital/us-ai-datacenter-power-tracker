@@ -1,0 +1,9 @@
+{
+  "name": "ai-power-tracker",
+  "private": true,
+  "description": "U.S. AI Data Center Power and PJM Grid / Behind-the-Meter Natural Gas Tracker, published by Turks Capital Partners.",
+  "scripts": {
+    "build": "python3 scripts/build_datasets.py && python3 scripts/check_site.py && node scripts/build-public.js",
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}
