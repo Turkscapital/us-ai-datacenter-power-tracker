@@ -6,34 +6,38 @@
   <title>About Turks Capital Partners | AI Data Center Power Tracker</title>
   <meta name="description" content="Turks Capital Partners publishes the U.S. AI data center power and behind-the-meter natural gas tracker. Co-Founder and Principal: Adam Hochfelder.">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="/about.html">
-  <meta property="og:title" content="About Turks Capital Partners">
+  <link rel="canonical" href="https://data.turkscapital.com/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://data.turkscapital.com/about.html">
+  <meta property="og:title" content="About Turks Capital Partners | U.S. AI Data Center Power Tracker">
   <meta property="og:description" content="Publisher of the U.S. AI data center power and PJM grid tracker.">
-  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image" content="https://data.turkscapital.com/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="About Turks Capital Partners">
-  <meta name="twitter:image" content="/og.jpg">
+  <meta name="twitter:title" content="About Turks Capital Partners | U.S. AI Data Center Power Tracker">
+  <meta name="twitter:image" content="https://data.turkscapital.com/og.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Lora:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">
-  {
+    {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
         "@id": "https://www.turkscapital.com/#organization",
         "name": "Turks Capital Partners",
-        "url": "https://www.turkscapital.com/data-centers",
+        "url": "https://www.turkscapital.com/",
+        "founder": {
+          "@id": "https://www.turkscapital.com/adam-hochfelder#person"
+        },
         "sameAs": [
-          "https://www.turkscapital.com/adam-hochfelder",
-          "https://www.turkscapital.com/data-centers",
-          "https://www.linkedin.com/company/turks-capital-partners/"
+          "https://www.linkedin.com/company/turks-capital-partners/",
+          "https://github.com/Turkscapital"
         ]
       },
       {
@@ -41,13 +45,224 @@
         "@id": "https://www.turkscapital.com/adam-hochfelder#person",
         "name": "Adam Hochfelder",
         "jobTitle": "Co-Founder and Principal",
-        "worksFor": { "@id": "https://www.turkscapital.com/#organization" },
         "url": "https://www.turkscapital.com/adam-hochfelder",
+        "worksFor": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
         "sameAs": [
-          "https://www.turkscapital.com/adam-hochfelder",
-          "https://adamcraighochfelder.com",
-          "https://adamhochfelder.net",
-          "https://www.linkedin.com/company/turks-capital-partners/"
+          "https://www.wikidata.org/wiki/Q4678819",
+          "https://www.linkedin.com/in/adamhochfelder",
+          "https://x.com/AdamcHochfelder",
+          "https://adamcraighochfelder.com/",
+          "https://adamhochfelder.net/",
+          "https://github.com/Turkscapital"
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://data.turkscapital.com/#tracker",
+        "name": "U.S. AI Data Center Power & PJM Grid / Behind-the-Meter Natural Gas Tracker",
+        "url": "https://data.turkscapital.com/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "publisher": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "description": "Interactive research tracker of U.S. data center power markets, PJM capacity auctions, ERCOT large loads, EIA gas and power prices, and FERC co-location policy."
+      },
+      {
+        "@type": "Dataset",
+        "name": "Regional power-market comparison",
+        "description": "Regional comparison using EIA daily price snapshots and PJM and ERCOT primary publications.",
+        "url": "https://data.turkscapital.com/data/regional-markets.json",
+        "publisher": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "creator": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://data.turkscapital.com/data/regional-markets.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://data.turkscapital.com/data/regional-markets.csv"
+          }
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "PJM Base Residual Auction RTO clearing prices",
+        "description": "RTO resource clearing prices, cleared UCAP, and reserve margins from PJM Base Residual Auction reports.",
+        "url": "https://data.turkscapital.com/data/pjm-bra-clearing-prices.json",
+        "publisher": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "creator": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://data.turkscapital.com/data/pjm-bra-clearing-prices.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://data.turkscapital.com/data/pjm-bra-clearing-prices.csv"
+          }
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "PJM RTO summer peak forecast and large-load adjustments",
+        "description": "PJM summer peak forecasts and large-load adjustments from the PJM 2026 Long-Term Load Forecast tables.",
+        "url": "https://data.turkscapital.com/data/pjm-load-forecast.json",
+        "publisher": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "creator": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://data.turkscapital.com/data/pjm-load-forecast.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://data.turkscapital.com/data/pjm-load-forecast.csv"
+          }
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "ERCOT large-load interconnection figures",
+        "description": "ERCOT Batch Zero eligibility verification results and earlier large-load tracking figures.",
+        "url": "https://data.turkscapital.com/data/ercot-large-loads.json",
+        "publisher": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "creator": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://data.turkscapital.com/data/ercot-large-loads.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://data.turkscapital.com/data/ercot-large-loads.csv"
+          }
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "FERC and PJM co-location and large-load timeline",
+        "description": "Dated FERC orders, complaints, and PJM filings on large loads co-located at generating facilities.",
+        "url": "https://data.turkscapital.com/data/ferc-pjm-timeline.json",
+        "publisher": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "creator": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://data.turkscapital.com/data/ferc-pjm-timeline.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://data.turkscapital.com/data/ferc-pjm-timeline.csv"
+          }
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "EIA Henry Hub monthly average spot price",
+        "description": "Henry Hub monthly average natural gas spot prices from EIA, in USD per MMBtu.",
+        "url": "https://data.turkscapital.com/data/eia-henry-hub-monthly.json",
+        "publisher": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "creator": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://data.turkscapital.com/data/eia-henry-hub-monthly.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://data.turkscapital.com/data/eia-henry-hub-monthly.csv"
+          }
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "EIA average tested heat rates, natural gas",
+        "description": "EIA Electric Power Annual Table 8.2 average tested heat rates for natural gas generation.",
+        "url": "https://data.turkscapital.com/data/eia-heat-rates.json",
+        "publisher": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "creator": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://data.turkscapital.com/data/eia-heat-rates.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://data.turkscapital.com/data/eia-heat-rates.csv"
+          }
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "Primary source catalog for the tracker vintage",
+        "description": "Catalog of primary EIA, PJM, ERCOT, and FERC publications used for the 27 December 2026 dataset vintage.",
+        "url": "https://data.turkscapital.com/data/sources.json",
+        "publisher": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "creator": {
+          "@id": "https://www.turkscapital.com/#organization"
+        },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://data.turkscapital.com/data/sources.json"
+          }
         ]
       }
     ]
@@ -74,12 +289,19 @@
     <p>Adam Hochfelder is Co-Founder and Principal of Turks Capital Partners. He has more than 25 years in institutional real estate. We have been investing in and developing data centers and gas-powered digital infrastructure since 2022.</p>
     <p>We publish this tracker as an open research reference. The figures are drawn from EIA, PJM, ERCOT, and FERC. The interpretation of a site, a queue position, or a power contract remains a project-specific underwriting question.</p>
     <ul>
-      <li><a href="https://www.turkscapital.com/adam-hochfelder">Adam Hochfelder at Turks Capital Partners</a></li>
+      <li><a href="https://www.turkscapital.com/adam-hochfelder">Adam Hochfelder</a></li>
       <li><a href="https://www.turkscapital.com/data-centers">Data centers</a></li>
       <li><a href="https://adamcraighochfelder.com">adamcraighochfelder.com</a></li>
       <li><a href="https://adamhochfelder.net">adamhochfelder.net</a></li>
       <li><a href="https://www.linkedin.com/company/turks-capital-partners/">Turks Capital Partners on LinkedIn</a></li>
+      <li><a href="https://github.com/Turkscapital/us-ai-datacenter-power-tracker">https://github.com/Turkscapital/us-ai-datacenter-power-tracker</a></li>
     </ul>
   </main>
+  <footer>
+    <div class="wrap">
+      <p>Turks Capital Partners · <a href="https://www.turkscapital.com/adam-hochfelder">Adam Hochfelder</a> · <a href="https://www.turkscapital.com/data-centers">Data centers</a> · <a href="https://github.com/Turkscapital/us-ai-datacenter-power-tracker">GitHub</a></p>
+      <p><a href="/">Tracker</a> · <a href="/methodology.html">Methodology</a> · Dataset vintage 27 December 2026</p>
+    </div>
+  </footer>
 </body>
 </html>
