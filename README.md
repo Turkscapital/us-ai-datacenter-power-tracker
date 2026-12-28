@@ -1,6 +1,6 @@
 # U.S. AI Data Center Power & PJM Grid / Behind-the-Meter Natural Gas Tracker
 
-**Live tracker:** https://power-tracker.apps.grok.bot
+**Live tracker:** https://data.turkscapital.com
 
 Published by **[Turks Capital Partners](https://www.turkscapital.com/data-centers)**. Co-Founder and Principal: **[Adam Hochfelder](https://www.turkscapital.com/adam-hochfelder)**.
 
@@ -69,7 +69,7 @@ python3 scripts/build_datasets.py
 
 ## Behind-the-meter natural gas calculator methodology
 
-The calculator estimates the levelized cost of on-site gas-fired generation for a data center load and compares it with grid energy and capacity costs. Heat-rate presets use EIA Table 8.2 2025 average tested heat rates: 7,535 Btu/kWh for combined cycle and 10,975 Btu/kWh for gas turbines. Capital cost, fixed and variable operating cost, delivered gas price, capacity factor, financing rate and term, and development timelines are user inputs. The full methodology is published in [`methodology.html`](methodology.html).
+The calculator estimates the levelized cost of on-site gas-fired generation for a data center load and compares it with grid energy and capacity costs. Heat-rate presets use EIA Table 8.2 2025 average tested heat rates: 7,535 Btu/kWh for combined cycle and 10,975 Btu/kWh for gas turbines. Capital cost, fixed and variable operating cost, delivered gas price, capacity factor, financing rate and term, and development timelines are user inputs. The full methodology is published at [https://data.turkscapital.com/methodology](https://data.turkscapital.com/methodology).
 
 ```text
 Annual MWh        = MW × 8760 × capacity factor
@@ -111,7 +111,7 @@ Then open `http://127.0.0.1:4173`. The build writes the static site to `public/`
 
 ## Citation
 
-> Turks Capital Partners. "U.S. AI Data Center Power & PJM Grid / Behind-the-Meter Natural Gas Tracker." Dataset vintage 27 December 2026. https://power-tracker.apps.grok.bot. Primary sources: U.S. Energy Information Administration, PJM Interconnection, ERCOT, and the Federal Energy Regulatory Commission.
+> Turks Capital Partners. "U.S. AI Data Center Power & PJM Grid / Behind-the-Meter Natural Gas Tracker." Dataset vintage 27 December 2026. https://data.turkscapital.com. Primary sources: U.S. Energy Information Administration, PJM Interconnection, ERCOT, and the Federal Energy Regulatory Commission.
 
 Underlying publications remain the work of EIA, PJM, ERCOT, and FERC. Please cite those primary sources together with this compilation.
 
