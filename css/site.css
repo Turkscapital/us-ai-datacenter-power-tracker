@@ -614,11 +614,54 @@ body.kiosk { padding-bottom: 64px; }
 @media (max-width: 980px) {
   .stats, .desk, .calc, .grid-2, .timeline li { grid-template-columns: 1fr; }
   h1 { max-width: none; }
-  .mast-inner { flex-direction: column; align-items: flex-start; }
-  .brand-name { white-space: normal; }
-  .brand img { height: 36px; }
+  .mast-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 0 8px;
+  }
+  .brand {
+    align-items: center;
+    gap: 10px;
+    min-height: 28px;
+  }
+  .brand img {
+    height: 22px;
+    width: 76px;
+    object-fit: cover;
+    object-position: center top;
+    flex: 0 0 auto;
+  }
+  .brand-name {
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+  }
+  .mast nav {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .mast nav::-webkit-scrollbar { display: none; }
+  .mast nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
   .status-bar { flex-wrap: wrap; }
   .chart svg { min-width: 640px; }
+}
+
+@media (max-width: 420px) {
+  .brand-name { font-size: 12px; letter-spacing: 0.04em; }
+  .brand img { width: 70px; height: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
