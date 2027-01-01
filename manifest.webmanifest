@@ -1,0 +1,14 @@
+{
+  "name": "Turks Capital Partners Power Tracker",
+  "short_name": "TCP Power",
+  "description": "U.S. AI data center power, PJM capacity, ERCOT large loads, and natural gas tracker published by Turks Capital Partners.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050608",
+  "theme_color": "#050608",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

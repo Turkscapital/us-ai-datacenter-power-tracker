@@ -485,6 +485,16 @@
     }
     bindDownloads();
     if ($("copyCite")) $("copyCite").addEventListener("click", copyCitation);
+    if ($("copyEmbed")) {
+      $("copyEmbed").addEventListener("click", function () {
+        const text = $("embedSnippet").textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          $("copyEmbed").textContent = "Copied";
+        }).catch(function () {
+          $("copyEmbed").textContent = "Select the snippet and copy";
+        });
+      });
+    }
     if ($("sparkBra") || $("loadMini")) {
       loadDatasets().then(drawDeskCharts);
     }
