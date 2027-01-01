@@ -193,7 +193,7 @@ button, input, select, textarea { font: inherit; color: var(--ink); }
   display: block;
   height: 40px;
   width: auto;
-  filter: brightness(1.15) saturate(0.4) sepia(0.4);
+  filter: brightness(1.2) saturate(0.55) sepia(0.25);
 }
 .brand-name {
   font-family: var(--sans);
@@ -316,7 +316,7 @@ h3 { font-size: 18px; margin: 28px 0 8px; color: var(--amber); }
   color: var(--muted);
 }
 .map-wrap { position: relative; }
-.map-wrap svg { width: 100%; height: auto; display: block; }
+.map-wrap svg { width: 100%; height: auto; max-height: 420px; display: block; }
 .map-land { fill: #12180f; stroke: #c48400; stroke-width: 1.4; }
 .map-grid {
   fill: none;
@@ -585,10 +585,9 @@ body.kiosk details.method {
   display: none;
 }
 body.kiosk .status-bar { position: sticky; top: 0; z-index: 25; }
-body.kiosk section, body.kiosk .hero, body.kiosk .desk-shell { display: none; }
+body.kiosk section, body.kiosk .kiosk-home { display: none; }
 body.kiosk section.kiosk-active,
-body.kiosk .hero.kiosk-active,
-body.kiosk .desk-shell.kiosk-active { display: block; }
+body.kiosk .kiosk-home.kiosk-active { display: block; }
 body.kiosk .wrap { width: min(1500px, calc(100% - 24px)); }
 
 .help-hint {

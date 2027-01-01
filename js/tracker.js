@@ -326,7 +326,7 @@
     filterRegions();
   }
 
-  const kioskPanels = [".hero", ".desk-shell", "#markets", "#calculator", "#pjm", "#about"];
+  const kioskPanels = [".kiosk-home", "#markets", "#calculator", "#pjm", "#about"];
   let kioskIndex = 0;
   let kioskTimer = null;
 
