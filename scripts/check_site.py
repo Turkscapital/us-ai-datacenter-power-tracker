@@ -8,6 +8,8 @@ REQUIRED = [
     "index.html",
     "methodology.html",
     "about.html",
+    "adam-hochfelder.html",
+    "441d70e1966b39ed68491cc768e23667.txt",
     "robots.txt",
     "sitemap.xml",
     "css/site.css",
