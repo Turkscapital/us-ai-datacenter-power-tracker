@@ -138,16 +138,16 @@
     let marks = "";
     [0, 100, 200, 300, 400].forEach(function (tick) {
       const y = pad.t + innerH - (tick / max) * innerH;
-      marks += '<line x1="' + pad.l + '" x2="' + (width - pad.r) + '" y1="' + y + '" y2="' + y + '" stroke="#ebebeb"></line>';
-      marks += '<text x="8" y="' + (y + 4) + '" font-size="13" font-family="Lato, sans-serif" fill="#595959">' + tick + "</text>";
+      marks += '<line x1="' + pad.l + '" x2="' + (width - pad.r) + '" y1="' + y + '" y2="' + y + '" stroke="rgba(62,224,197,0.16)"></line>';
+      marks += '<text x="8" y="' + (y + 4) + '" font-size="13" font-family="IBM Plex Mono, monospace" fill="#8aa3b5">' + tick + "</text>";
     });
     rows.forEach(function (row, index) {
       const h = (row.price / max) * innerH;
       const x = pad.l + index * barW + 6;
       const y = pad.t + innerH - h;
       const hot = row.price >= 269;
-      marks += '<rect x="' + x + '" y="' + y + '" width="' + (barW - 12) + '" height="' + h + '" fill="' + (hot ? "#0641ad" : "#83a0d6") + '"></rect>';
-      marks += '<text x="' + (x + (barW - 12) / 2) + '" y="' + (height - 28) + '" text-anchor="middle" font-size="12" font-family="Lato, sans-serif" fill="#595959" transform="rotate(-40 ' + (x + (barW - 12) / 2) + ' ' + (height - 28) + ')">' + row.year.slice(2) + "</text>";
+      marks += '<rect class="chart-bar" data-tip="' + row.year + " · $" + row.price.toFixed(2) + '/MW-day" x="' + x + '" y="' + y + '" width="' + (barW - 12) + '" height="' + h + '" fill="' + (hot ? "#f0b429" : "#3ee0c5") + '"></rect>';
+      marks += '<text x="' + (x + (barW - 12) / 2) + '" y="' + (height - 28) + '" text-anchor="middle" font-size="12" font-family="IBM Plex Mono, monospace" fill="#8aa3b5" transform="rotate(-40 ' + (x + (barW - 12) / 2) + ' ' + (height - 28) + ')">' + row.year.slice(2) + "</text>";
     });
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
     svg.innerHTML = marks;
@@ -213,6 +213,10 @@
       applyRegion();
     }
     drawChart();
+    if (window.TCPTracker && window.TCPTracker.bindChartTips) window.TCPTracker.bindChartTips();
+    setTimeout(function () {
+      if (window.TCPTracker && window.TCPTracker.bindChartTips) window.TCPTracker.bindChartTips();
+    }, 400);
     const regionTable = $("regionTable");
     if (regionTable) {
       regionTable.querySelectorAll("th").forEach(function (th, index) {
