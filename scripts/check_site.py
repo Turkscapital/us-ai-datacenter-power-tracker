@@ -8,6 +8,9 @@ REQUIRED = [
     "index.html",
     "methodology.html",
     "about.html",
+    "adam-hochfelder.html",
+    "js/dashboard.js",
+    "441d70e1966b39ed68491cc768e23667.txt",
     "robots.txt",
     "sitemap.xml",
     "css/site.css",
@@ -66,7 +69,7 @@ def main():
         raise SystemExit("required phrase missing")
     if "application/ld+json" not in index:
         raise SystemExit("JSON-LD missing")
-    for page in ("index.html", "about.html", "methodology.html"):
+    for page in ("index.html", "about.html", "methodology.html", "adam-hochfelder.html"):
         html = (ROOT / page).read_text(encoding="utf-8")
         if html.count('property="og:title"') != 1:
             raise SystemExit(page + " must contain exactly one og:title")

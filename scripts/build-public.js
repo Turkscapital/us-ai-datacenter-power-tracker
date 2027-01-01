@@ -11,11 +11,13 @@ const files = [
   "index.html",
   "about.html",
   "methodology.html",
+  "adam-hochfelder.html",
   "favicon.svg",
   "logo.png",
   "og.jpg",
   "robots.txt",
   "sitemap.xml",
+  "441d70e1966b39ed68491cc768e23667.txt",
 ];
 const dirs = ["css", "js", "data"];
 
