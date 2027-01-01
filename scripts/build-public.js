@@ -11,11 +11,21 @@ const files = [
   "index.html",
   "about.html",
   "methodology.html",
+  "adam-hochfelder.html",
+  "sources.html",
+  "api.html",
+  "embed.html",
+  "feed.xml",
+  "manifest.webmanifest",
+  "icon-192.png",
+  "icon-512.png",
+  "apple-touch-icon.png",
   "favicon.svg",
   "logo.png",
   "og.jpg",
   "robots.txt",
   "sitemap.xml",
+  "441d70e1966b39ed68491cc768e23667.txt",
 ];
 const dirs = ["css", "js", "data"];
 

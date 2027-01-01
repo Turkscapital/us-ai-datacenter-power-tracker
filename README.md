@@ -94,8 +94,8 @@ The result is an engineering illustration for screening, not a project quote or 
 index.html              Tracker page: regional table, charts, calculator, timeline, citation
 methodology.html        Sources, formulas, and limits
 about.html              Publisher information
-css/site.css            Turks Capital Partners styling
-js/tracker.js           Charts, downloads, and calculator logic
+css/site.css            Turks Capital Partners trading-screen styling
+js/tracker.js           Charts, ticker, kiosk mode, downloads, and calculator logic
 data/                   Open CSV and JSON datasets
 scripts/                Dataset build, static build, and site checks
 ```

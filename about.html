@@ -18,10 +18,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About Turks Capital Partners | U.S. AI Data Center Power Tracker">
   <meta name="twitter:image" content="https://data.turkscapital.com/og.jpg">
+  <meta name="theme-color" content="#050608">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Lora:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">
     {
@@ -68,7 +71,8 @@
         "publisher": {
           "@id": "https://www.turkscapital.com/#organization"
         },
-        "description": "Interactive research tracker of U.S. data center power markets, PJM capacity auctions, ERCOT large loads, EIA gas and power prices, and FERC co-location policy."
+        "description": "Interactive research tracker of U.S. data center power markets, PJM capacity auctions, ERCOT large loads, EIA gas and power prices, and FERC co-location policy.",
+        "dateModified": "2027-01-01"
       },
       {
         "@type": "Dataset",
@@ -270,6 +274,14 @@
   </script>
 </head>
 <body>
+  <div class="status-bar">
+    <span class="live"><i></i> Turks Capital Partners</span>
+    <div class="status-clocks">
+      <span>NY <b data-clock="America/New_York">--:--:--</b></span>
+      <span>UTC <b data-clock="UTC">--:--:--</b></span>
+      <span>Last updated <b>27 Dec 2026</b></span>
+    </div>
+  </div>
   <header class="mast">
     <div class="wrap mast-inner">
       <a class="brand" href="/">
@@ -282,7 +294,7 @@
       </nav>
     </div>
   </header>
-  <main class="wrap" style="padding: 36px 0 48px;">
+  <main class="wrap page-main">
     <p class="kicker">Publisher</p>
     <h1>Turks Capital Partners</h1>
     <p>Turks Capital Partners is a privately held investment firm. We invest in and develop data centers and gas-powered digital infrastructure, alongside an institutional real estate practice.</p>
@@ -304,5 +316,6 @@
       <p><a href="/">Tracker</a> · <a href="/methodology">Methodology</a> · Dataset vintage 27 December 2026</p>
     </div>
   </footer>
+  <script src="/js/tracker.js"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 (function () {
   const HOURS = 8760;
   const BTU_PER_CF = 1037;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const hubs = {
     henry: { label: "Henry Hub", price: 3.03, note: "EIA monthly average, November 2026, released December 23, 2026." },
@@ -29,6 +30,15 @@
     spp: { gas: null, power: null, capacity: 0, wait: null, label: "SPP" }
   };
 
+  const regionKeys = {
+    "PJM": "pjm",
+    "ERCOT": "ercot",
+    "MISO": "miso",
+    "SERC / Southeast": "serc",
+    "WECC": "wecc",
+    "SPP": "spp"
+  };
+
   function $(id) { return document.getElementById(id); }
   function num(id) {
     const value = Number($(id).value);
@@ -49,6 +59,7 @@
   }
 
   function calculate() {
+    if (!$("outAnnual")) return;
     const load = num("loadMw");
     const cf = num("capacityFactor") / 100;
     const heat = num("heatRate");
@@ -138,19 +149,79 @@
     let marks = "";
     [0, 100, 200, 300, 400].forEach(function (tick) {
       const y = pad.t + innerH - (tick / max) * innerH;
-      marks += '<line x1="' + pad.l + '" x2="' + (width - pad.r) + '" y1="' + y + '" y2="' + y + '" stroke="#ebebeb"></line>';
-      marks += '<text x="8" y="' + (y + 4) + '" font-size="13" font-family="Lato, sans-serif" fill="#595959">' + tick + "</text>";
+      marks += '<line x1="' + pad.l + '" x2="' + (width - pad.r) + '" y1="' + y + '" y2="' + y + '" stroke="#2a2418"></line>';
+      marks += '<text x="8" y="' + (y + 4) + '" font-size="13" font-family="IBM Plex Mono, monospace" fill="#9a8f74">' + tick + "</text>";
     });
     rows.forEach(function (row, index) {
       const h = (row.price / max) * innerH;
       const x = pad.l + index * barW + 6;
       const y = pad.t + innerH - h;
       const hot = row.price >= 269;
-      marks += '<rect x="' + x + '" y="' + y + '" width="' + (barW - 12) + '" height="' + h + '" fill="' + (hot ? "#0641ad" : "#83a0d6") + '"></rect>';
-      marks += '<text x="' + (x + (barW - 12) / 2) + '" y="' + (height - 28) + '" text-anchor="middle" font-size="12" font-family="Lato, sans-serif" fill="#595959" transform="rotate(-40 ' + (x + (barW - 12) / 2) + ' ' + (height - 28) + ')">' + row.year.slice(2) + "</text>";
+      marks += '<rect class="bra-bar" data-year="' + row.year + '" data-price="' + row.price + '" x="' + x + '" y="' + y + '" width="' + (barW - 12) + '" height="' + h + '" fill="' + (hot ? "#3dff8a" : "#c48400") + '"></rect>';
+      marks += '<text x="' + (x + (barW - 12) / 2) + '" y="' + (height - 28) + '" text-anchor="middle" font-size="12" font-family="IBM Plex Mono, monospace" fill="#9a8f74" transform="rotate(-40 ' + (x + (barW - 12) / 2) + ' ' + (height - 28) + ')">' + row.year.slice(2) + "</text>";
     });
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
     svg.innerHTML = marks;
+    bindChartTips(svg);
+  }
+
+  function bindChartTips(svg) {
+    let tip = $("chartTip");
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.id = "chartTip";
+      tip.className = "chart-tooltip";
+      document.body.appendChild(tip);
+    }
+    svg.querySelectorAll(".bra-bar").forEach(function (bar) {
+      bar.addEventListener("mousemove", function (event) {
+        tip.style.display = "block";
+        tip.style.left = event.clientX + 12 + "px";
+        tip.style.top = event.clientY + 12 + "px";
+        tip.textContent = bar.getAttribute("data-year") + "  $" + Number(bar.getAttribute("data-price")).toFixed(2) + "/MW-day";
+      });
+      bar.addEventListener("mouseleave", function () { tip.style.display = "none"; });
+    });
+  }
+
+  function sparkline(svg, values, color) {
+    if (!svg || !values.length) return;
+    const w = 220;
+    const h = 36;
+    const min = Math.min.apply(null, values);
+    const max = Math.max.apply(null, values);
+    const span = max - min || 1;
+    const pts = values.map(function (v, i) {
+      const x = (i / (values.length - 1 || 1)) * w;
+      const y = h - 3 - ((v - min) / span) * (h - 6);
+      return x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.innerHTML = '<polyline fill="none" stroke="' + color + '" stroke-width="1.6" points="' + pts + '"></polyline>';
+  }
+
+  function animateCount(el) {
+    const target = Number(el.getAttribute("data-count"));
+    const digits = Number(el.getAttribute("data-digits") || "0");
+    const prefix = el.getAttribute("data-prefix") || "";
+    const suffix = el.getAttribute("data-suffix") || "";
+    if (!Number.isFinite(target)) return;
+    if (reduceMotion) {
+      el.textContent = prefix + qty(target, digits) + suffix;
+      return;
+    }
+    const start = performance.now();
+    const dur = 1100;
+    function frame(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = prefix + qty(target * eased, digits) + suffix;
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    setTimeout(function () {
+      el.textContent = prefix + qty(target, digits) + suffix;
+    }, dur + 80);
   }
 
   function sortTable(table, index, numeric) {
@@ -175,9 +246,14 @@
   }
 
   function filterRegions() {
-    const query = $("regionFilter").value.trim().toLowerCase();
+    const query = $("regionFilter") ? $("regionFilter").value.trim().toLowerCase() : "";
+    const selected = document.body.getAttribute("data-region") || "all";
     document.querySelectorAll("#regionTable tbody tr").forEach(function (row) {
-      row.hidden = query !== "" && row.textContent.toLowerCase().indexOf(query) === -1;
+      const name = row.children[0].textContent.trim();
+      const key = regionKeys[name] || "";
+      const regionOk = selected === "all" || key === selected;
+      const textOk = query === "" || row.textContent.toLowerCase().indexOf(query) !== -1;
+      row.hidden = !(regionOk && textOk);
     });
   }
 
@@ -201,7 +277,192 @@
     });
   }
 
+  function formatClock(date, timeZone) {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    }).format(date);
+  }
+
+  function tickClocks() {
+    const now = new Date();
+    document.querySelectorAll("[data-clock]").forEach(function (el) {
+      el.textContent = formatClock(now, el.getAttribute("data-clock"));
+    });
+    const stamp = $("localStamp");
+    if (stamp) {
+      stamp.textContent = now.toLocaleString("en-US", { hour12: false });
+    }
+  }
+
+  function duplicateTicker() {
+    const track = document.querySelector(".ticker-track");
+    if (!track || track.dataset.cloned) return;
+    track.innerHTML += track.innerHTML;
+    track.dataset.cloned = "1";
+  }
+
+  function setRegion(key) {
+    document.body.setAttribute("data-region", key);
+    document.querySelectorAll("[data-region-btn]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-region-btn") === key ? "true" : "false");
+    });
+    document.querySelectorAll(".node").forEach(function (node) {
+      const match = key === "all" || node.getAttribute("data-region") === key;
+      node.classList.toggle("dim", !match);
+    });
+    const readout = $("regionReadout");
+    if (readout) {
+      const source = document.querySelector('.node[data-region="' + key + '"]');
+      if (key === "all" || !source) {
+        readout.innerHTML = readout.getAttribute("data-default");
+      } else {
+        readout.innerHTML = source.getAttribute("data-readout");
+      }
+    }
+    filterRegions();
+  }
+
+  const kioskPanels = [".kiosk-home", "#markets", "#calculator", "#pjm", "#about"];
+  let kioskIndex = 0;
+  let kioskTimer = null;
+
+  function showKioskPanel(index) {
+    kioskIndex = (index + kioskPanels.length) % kioskPanels.length;
+    kioskPanels.forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el) { el.classList.remove("kiosk-active"); });
+    });
+    const current = document.querySelector(kioskPanels[kioskIndex]);
+    if (current) current.classList.add("kiosk-active");
+    const label = $("kioskLabel");
+    if (label) label.textContent = "Panel " + (kioskIndex + 1) + " / " + kioskPanels.length;
+  }
+
+  function setKiosk(on) {
+    document.body.classList.toggle("kiosk", on);
+    const btn = $("kioskBtn");
+    if (btn) btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (kioskTimer) {
+      clearInterval(kioskTimer);
+      kioskTimer = null;
+    }
+    if (on) {
+      showKioskPanel(0);
+      if (!reduceMotion) {
+        kioskTimer = setInterval(function () { showKioskPanel(kioskIndex + 1); }, 9000);
+      }
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(function () {});
+      }
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(function () {});
+    }
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(function () {});
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(function () {});
+    }
+  }
+
+  function bindDesk() {
+    tickClocks();
+    setInterval(tickClocks, 1000);
+    duplicateTicker();
+
+    document.querySelectorAll("[data-count]").forEach(animateCount);
+    document.querySelectorAll(".stat").forEach(function (stat) {
+      stat.setAttribute("tabindex", "0");
+      stat.addEventListener("click", function () { stat.classList.toggle("is-open"); });
+      stat.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          stat.classList.toggle("is-open");
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-region-btn]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setRegion(btn.getAttribute("data-region-btn")); });
+    });
+    document.querySelectorAll(".node").forEach(function (node) {
+      node.addEventListener("click", function () { setRegion(node.getAttribute("data-region")); });
+    });
+    if ($("regionReadout") && !$("regionReadout").getAttribute("data-default")) {
+      $("regionReadout").setAttribute("data-default", $("regionReadout").innerHTML);
+    }
+    setRegion("all");
+
+    if ($("kioskBtn")) $("kioskBtn").addEventListener("click", function () {
+      setKiosk(!document.body.classList.contains("kiosk"));
+    });
+    if ($("fullBtn")) $("fullBtn").addEventListener("click", toggleFullscreen);
+    if ($("kioskNext")) $("kioskNext").addEventListener("click", function () { showKioskPanel(kioskIndex + 1); });
+    if ($("kioskPrev")) $("kioskPrev").addEventListener("click", function () { showKioskPanel(kioskIndex - 1); });
+    if ($("kioskExit")) $("kioskExit").addEventListener("click", function () { setKiosk(false); });
+
+    document.addEventListener("keydown", function (event) {
+      const tag = (event.target && event.target.tagName) || "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (event.key === "f" || event.key === "F") toggleFullscreen();
+      if (event.key === "k" || event.key === "K") setKiosk(!document.body.classList.contains("kiosk"));
+      if (event.key === "Escape" && document.body.classList.contains("kiosk")) setKiosk(false);
+      if (document.body.classList.contains("kiosk") && event.key === "ArrowRight") showKioskPanel(kioskIndex + 1);
+      if (document.body.classList.contains("kiosk") && event.key === "ArrowLeft") showKioskPanel(kioskIndex - 1);
+    });
+  }
+
+  function drawDeskCharts(data) {
+    if (data.bra) {
+      sparkline($("sparkBra"), data.bra.rows.map(function (r) { return r.rto_clearing_price_usd_per_mw_day; }), "#3dff8a");
+    }
+    if (data.hh) {
+      sparkline($("sparkHh"), data.hh.rows.map(function (r) { return r.henry_hub_usd_per_mmbtu; }), "#ffb000");
+    }
+    if (data.load) {
+      sparkline($("sparkLoad"), data.load.rows.map(function (r) { return r.rto_summer_peak_mw; }), "#5ce1ff");
+      const svg = $("loadMini");
+      if (svg) {
+        const values = data.load.rows.map(function (r) { return r.total_load_associated_with_adjustments_mw; });
+        sparkline(svg, values, "#3dff8a");
+        svg.setAttribute("class", "mini-chart");
+      }
+    }
+    if (data.ercot) {
+      const batch = data.ercot.rows.filter(function (r) {
+        return r.as_of === "2026-12-10" && typeof r.mw === "number";
+      }).map(function (r) { return r.mw; });
+      sparkline($("sparkErcot"), batch, "#ffb000");
+    }
+  }
+
+  function loadDatasets() {
+    const files = {
+      bra: "/data/pjm-bra-clearing-prices.json",
+      hh: "/data/eia-henry-hub-monthly.json",
+      load: "/data/pjm-load-forecast.json",
+      ercot: "/data/ercot-large-loads.json",
+      markets: "/data/regional-markets.json"
+    };
+    const entries = Object.keys(files);
+    return Promise.all(entries.map(function (key) {
+      return fetch(files[key]).then(function (res) { return res.json(); }).then(function (json) {
+        return [key, json];
+      }).catch(function () { return [key, null]; });
+    })).then(function (pairs) {
+      const data = {};
+      pairs.forEach(function (pair) { data[pair[0]] = pair[1]; });
+      return data;
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    bindDesk();
     if ($("calculator")) {
       ["loadMw", "capacityFactor", "heatRate", "gasPrice", "vom", "fixedOm", "capex", "wacc", "lifeYears", "gridWait", "btmYears", "gridPower", "capacityPrice"].forEach(function (id) {
         $(id).addEventListener("input", calculate);
@@ -220,9 +481,22 @@
           sortTable(regionTable, index, th.classList.contains("num"));
         });
       });
-      $("regionFilter").addEventListener("input", filterRegions);
+      if ($("regionFilter")) $("regionFilter").addEventListener("input", filterRegions);
     }
     bindDownloads();
     if ($("copyCite")) $("copyCite").addEventListener("click", copyCitation);
+    if ($("copyEmbed")) {
+      $("copyEmbed").addEventListener("click", function () {
+        const text = $("embedSnippet").textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          $("copyEmbed").textContent = "Copied";
+        }).catch(function () {
+          $("copyEmbed").textContent = "Select the snippet and copy";
+        });
+      });
+    }
+    if ($("sparkBra") || $("loadMini")) {
+      loadDatasets().then(drawDeskCharts);
+    }
   });
 })();

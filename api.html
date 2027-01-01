@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API / Data | U.S. AI Data Center Power Tracker | Turks Capital Partners</title>
+  <meta name="description" content="Stable JSON and CSV download paths, citation, and embed snippet for the Turks Capital Partners U.S. AI data center power tracker.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://data.turkscapital.com/api">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://data.turkscapital.com/api">
+  <meta property="og:title" content="API / Data | U.S. AI Data Center Power Tracker | Turks Capital Partners">
+  <meta property="og:description" content="JSON endpoints, CSV downloads, citation, and embed code for the Turks Capital Partners tracker.">
+  <meta property="og:image" content="https://data.turkscapital.com/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="API / Data | Turks Capital Partners">
+  <meta name="twitter:image" content="https://data.turkscapital.com/og.jpg">
+  <meta name="theme-color" content="#050608">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Tracker updates" href="/feed.xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DataCatalog",
+    "name": "Turks Capital Partners U.S. AI data center power tracker datasets",
+    "url": "https://data.turkscapital.com/api",
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://www.turkscapital.com/#organization",
+      "name": "Turks Capital Partners"
+    },
+    "dataset": [
+      { "@type": "Dataset", "name": "Regional power-market comparison", "url": "https://data.turkscapital.com/data/regional-markets.json" },
+      { "@type": "Dataset", "name": "PJM Base Residual Auction RTO clearing prices", "url": "https://data.turkscapital.com/data/pjm-bra-clearing-prices.json" },
+      { "@type": "Dataset", "name": "PJM RTO summer peak forecast and large-load adjustments", "url": "https://data.turkscapital.com/data/pjm-load-forecast.json" },
+      { "@type": "Dataset", "name": "ERCOT large-load interconnection figures", "url": "https://data.turkscapital.com/data/ercot-large-loads.json" },
+      { "@type": "Dataset", "name": "FERC and PJM co-location and large-load timeline", "url": "https://data.turkscapital.com/data/ferc-pjm-timeline.json" },
+      { "@type": "Dataset", "name": "EIA Henry Hub monthly average spot price", "url": "https://data.turkscapital.com/data/eia-henry-hub-monthly.json" },
+      { "@type": "Dataset", "name": "EIA average tested heat rates, natural gas", "url": "https://data.turkscapital.com/data/eia-heat-rates.json" },
+      { "@type": "Dataset", "name": "Primary source catalog for the tracker vintage", "url": "https://data.turkscapital.com/data/sources.json" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="status-bar">
+    <span class="live"><i></i> Turks Capital Partners</span>
+    <div class="status-clocks">
+      <span>NY <b data-clock="America/New_York">--:--:--</b></span>
+      <span>UTC <b data-clock="UTC">--:--:--</b></span>
+      <span>Last updated <b>1 Jan 2027</b></span>
+    </div>
+  </div>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/">
+        <img src="/logo.png" alt="TCP Turks Capital Partners" width="119" height="44">
+        <span class="brand-name">Turks Capital Partners</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="/">Tracker</a>
+        <a href="/sources">Sources</a>
+        <a href="/api" aria-current="page">API / Data</a>
+        <a href="/methodology">Methodology</a>
+        <a href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap page-main">
+    <p class="kicker">API / Data · vintage 27 December 2026</p>
+    <h1>Stable dataset endpoints</h1>
+    <p>These static JSON and CSV files are the public data endpoints for this tracker. There is no separate query API and no sign-up. Fetch a file directly. Attribute Turks Capital Partners and the underlying EIA, PJM, ERCOT, and FERC publications.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Dataset vintage 27 December 2026. JSON is the documented endpoint. CSV is the same table for spreadsheets.</caption>
+        <thead><tr><th>Dataset</th><th>JSON endpoint</th><th>CSV</th></tr></thead>
+        <tbody>
+          <tr><td>Regional markets</td><td><a href="/data/regional-markets.json">/data/regional-markets.json</a></td><td><a href="/data/regional-markets.csv" download>CSV</a></td></tr>
+          <tr><td>PJM BRA clearing prices</td><td><a href="/data/pjm-bra-clearing-prices.json">/data/pjm-bra-clearing-prices.json</a></td><td><a href="/data/pjm-bra-clearing-prices.csv" download>CSV</a></td></tr>
+          <tr><td>PJM load forecast</td><td><a href="/data/pjm-load-forecast.json">/data/pjm-load-forecast.json</a></td><td><a href="/data/pjm-load-forecast.csv" download>CSV</a></td></tr>
+          <tr><td>ERCOT large loads</td><td><a href="/data/ercot-large-loads.json">/data/ercot-large-loads.json</a></td><td><a href="/data/ercot-large-loads.csv" download>CSV</a></td></tr>
+          <tr><td>FERC / PJM timeline</td><td><a href="/data/ferc-pjm-timeline.json">/data/ferc-pjm-timeline.json</a></td><td><a href="/data/ferc-pjm-timeline.csv" download>CSV</a></td></tr>
+          <tr><td>Henry Hub monthly</td><td><a href="/data/eia-henry-hub-monthly.json">/data/eia-henry-hub-monthly.json</a></td><td><a href="/data/eia-henry-hub-monthly.csv" download>CSV</a></td></tr>
+          <tr><td>EIA heat rates</td><td><a href="/data/eia-heat-rates.json">/data/eia-heat-rates.json</a></td><td><a href="/data/eia-heat-rates.csv" download>CSV</a></td></tr>
+          <tr><td>Source catalog</td><td><a href="/data/sources.json">/data/sources.json</a></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Cite this data</h2>
+    <p class="cite" id="citationText">Turks Capital Partners. “U.S. AI Data Center Power &amp; PJM Grid / Behind-the-Meter Natural Gas Tracker.” Dataset vintage 27 December 2026. https://data.turkscapital.com. Primary sources: U.S. Energy Information Administration, PJM Interconnection, ERCOT, and the Federal Energy Regulatory Commission.</p>
+    <button type="button" id="copyCite">Copy citation</button>
+
+    <h2>Embed the headline stats</h2>
+    <p>Paste this iframe on another site. The widget shows the published headline figures, names Turks Capital Partners, and links back to https://data.turkscapital.com.</p>
+    <pre class="formula" id="embedSnippet">&lt;iframe src="https://data.turkscapital.com/embed" title="Turks Capital Partners Power Tracker" width="100%" height="220" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+    <button type="button" id="copyEmbed">Copy embed snippet</button>
+    <p><a href="/embed">Open the widget</a></p>
+
+    <h2>Update feed</h2>
+    <p>Site updates are listed in the Atom feed at <a href="/feed.xml">/feed.xml</a>. Entries come from the repository history and the published dataset vintage.</p>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Turks Capital Partners · <a href="https://www.turkscapital.com/adam-hochfelder">Adam Hochfelder</a> · <a href="https://www.turkscapital.com/data-centers">Data centers</a> · <a href="https://github.com/Turkscapital/us-ai-datacenter-power-tracker">GitHub</a></p>
+      <p><a href="/">Tracker</a> · <a href="/sources">Sources</a> · <a href="/methodology">Methodology</a> · Dataset vintage 27 December 2026</p>
+    </div>
+  </footer>
+  <script src="/js/tracker.js"></script>
+</body>
+</html>
