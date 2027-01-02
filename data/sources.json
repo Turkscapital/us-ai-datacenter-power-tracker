@@ -1,6 +1,6 @@
 {
   "vintage": "2027-01-02",
-  "refreshed_at": "2027-01-02T04:41:30Z",
+  "refreshed_at": "2027-01-02T07:15:43Z",
   "sources": {
     "pjm_bra_2026": {
       "name": "PJM 2026/2027 Base Residual Auction Report, Table 2",
@@ -110,7 +110,7 @@
     },
     "ercot_rt": {
       "name": "ERCOT Real-Time Settlement Point Prices, HB_HOUSTON",
-      "date": "01/01/2027",
+      "date": "01/02/2027",
       "url": "https://www.ercot.com/content/cdr/html/real_time_spp.html"
     }
   }
