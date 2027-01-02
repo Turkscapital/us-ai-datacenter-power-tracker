@@ -1,11 +1,11 @@
 {
-  "refreshed_at": "2027-01-02T13:04:50Z",
-  "date_modified": "2027-01-02T08:04:50-05:00",
+  "refreshed_at": "2027-01-02T15:48:14Z",
+  "date_modified": "2027-01-02T10:48:14-05:00",
   "vintage": "2027-01-02",
   "vintage_long": "2 January 2027",
   "vintage_short": "2 Jan 2027",
-  "last_updated_short": "2 Jan 2027 13:04 UTC",
-  "last_updated_long": "2 January 2027 13:04 UTC",
+  "last_updated_short": "2 Jan 2027 15:48 UTC",
+  "last_updated_long": "2 January 2027 15:48 UTC",
   "eia_prices": {
     "as_of": "2026-12-31",
     "delivery_date": "2026-12-31",
@@ -659,9 +659,9 @@
   },
   "ercot_rt": {
     "oper_day": "01/02/2027",
-    "interval": "0700",
-    "price": 11.03,
-    "as_of_label": "Jan 02, 2027 07:02",
+    "interval": "0945",
+    "price": 3.09,
+    "as_of_label": "Jan 02, 2027 09:47",
     "source_url": "https://www.ercot.com/content/cdr/html/real_time_spp.html"
   },
   "regional_rows": [
@@ -685,7 +685,7 @@
       "region": "ERCOT",
       "market": "ERCOT energy-only market; large-load interconnection process",
       "wholesale_power_usd_per_mwh": 14.25,
-      "power_point": "Houston Zone, latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026. ERCOT day-ahead HB_HOUSTON $15.03/MWh, operating day 2 Jan 2027, hour ending 24, posted Jan 01, 2027 12:32. ERCOT real-time HB_HOUSTON $11.03/MWh, operating day 2 Jan 2027, 07:00, posted Jan 02, 2027 07:02.",
+      "power_point": "Houston Zone, latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026. ERCOT day-ahead HB_HOUSTON $15.03/MWh, operating day 2 Jan 2027, hour ending 24, posted Jan 01, 2027 12:32. ERCOT real-time HB_HOUSTON $3.09/MWh, operating day 2 Jan 2027, 09:45, posted Jan 02, 2027 09:47.",
       "gas_usd_per_mmbtu": 1.62,
       "gas_point": "Houston Ship Channel, latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026",
       "price_vintage": "2026-12-31",
@@ -929,7 +929,7 @@
     {
       "source": "ercot_rt_hb_houston",
       "status": "ok",
-      "detail": "01/02/2027 0700 11.03"
+      "detail": "01/02/2027 0945 3.09"
     }
   ]
 }
