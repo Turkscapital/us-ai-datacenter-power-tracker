@@ -1,5 +1,5 @@
 {
-  "refreshed_at": "2027-01-02T09:53:44Z",
+  "refreshed_at": "2027-01-02T13:04:50Z",
   "live_ok": 4,
   "sources": [
     {
@@ -55,7 +55,7 @@
     {
       "source": "ercot_rt_hb_houston",
       "status": "ok",
-      "detail": "01/02/2027 0345 9.46"
+      "detail": "01/02/2027 0700 11.03"
     }
   ]
 }
