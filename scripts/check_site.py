@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Fail the build if required pages, datasets, or brand constraints are missing."""
 
+import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +41,10 @@ REQUIRED = [
 FORBIDDEN = [
     "adamhochfelder.com",
 ]
+ISO_DATETIME = re.compile(
+    r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$"
+)
+DATE_FIELDS = ("dateCreated", "datePublished", "dateModified")
 CONTROLLED = [
     "https://www.turkscapital.com/adam-hochfelder",
     "https://www.turkscapital.com/data-centers",
@@ -46,6 +52,64 @@ CONTROLLED = [
     "https://adamhochfelder.net",
     "https://www.linkedin.com/company/turks-capital-partners/",
 ]
+
+
+def jsonld_nodes(value):
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from jsonld_nodes(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from jsonld_nodes(child)
+
+
+def node_types(node):
+    raw = node.get("@type")
+    if isinstance(raw, list):
+        return [str(item) for item in raw]
+    if raw:
+        return [str(raw)]
+    return []
+
+
+def check_structured_data():
+    pages = sorted(ROOT.glob("*.html"))
+    if not pages:
+        raise SystemExit("no HTML pages found for structured-data checks")
+    for path in pages:
+        html = path.read_text(encoding="utf-8")
+        blocks = re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>',
+            html,
+            flags=re.S,
+        )
+        for block in blocks:
+            try:
+                data = json.loads(block)
+            except json.JSONDecodeError as exc:
+                raise SystemExit(f"invalid JSON-LD in {path.name}: {exc}") from exc
+            for node in jsonld_nodes(data):
+                types = node_types(node)
+                if "Dataset" in types or "DataCatalog" in types:
+                    name = node.get("name")
+                    description = node.get("description")
+                    if not isinstance(name, str) or not name.strip():
+                        raise SystemExit(f"{path.name} {types} missing name")
+                    if not isinstance(description, str) or not description.strip():
+                        raise SystemExit(f"{path.name} {types} {name!r} missing description")
+                    if not 50 <= len(description) <= 5000:
+                        raise SystemExit(
+                            f"{path.name} {types} {name!r} description length {len(description)} is outside 50-5000"
+                        )
+                for field in DATE_FIELDS:
+                    if field not in node:
+                        continue
+                    value = node[field]
+                    if not isinstance(value, str) or not ISO_DATETIME.match(value):
+                        raise SystemExit(
+                            f"{path.name} {field} must be a full ISO 8601 datetime with timezone, got {value!r}"
+                        )
 
 
 def main():
@@ -110,6 +174,7 @@ def main():
         if html.count('property="og:title"') != 1:
             raise SystemExit(page + " must contain exactly one og:title")
             raise SystemExit("unexpected branding in " + page)
+    check_structured_data()
     css = (ROOT / "css/site.css").read_text(encoding="utf-8")
     js = (ROOT / "js/tracker.js").read_text(encoding="utf-8")
     for blob, name in ((css, "css/site.css"), (js, "js/tracker.js"), (index, "index.html")):

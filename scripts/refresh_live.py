@@ -17,6 +17,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
@@ -122,6 +123,13 @@ def utc_now():
 
 def iso_date(dt):
     return dt.strftime("%Y-%m-%d")
+
+
+def schema_datetime(dt):
+    """Full ISO 8601 datetime with an explicit timezone, for JSON-LD date fields."""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(ZoneInfo("America/New_York")).isoformat(timespec="seconds")
 
 
 def long_date(value):
@@ -1540,7 +1548,7 @@ def main():
 
     snap = {
         "refreshed_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "date_modified": vintage_date,
+        "date_modified": schema_datetime(now),
         "vintage": vintage_date,
         "vintage_long": vintage_long,
         "vintage_short": vintage_short,
@@ -1712,7 +1720,7 @@ def main():
         elif name == "embed.html":
             html = render_embed(html, snap)
         else:
-            html = replace_vintage_strings(html, vintage_long, vintage_short, last_updated_short, vintage_date)
+            html = replace_vintage_strings(html, vintage_long, vintage_short, last_updated_short, snap["date_modified"])
         path.write_text(html, encoding="utf-8")
 
     (ROOT / "feed.xml").write_text(render_feed(snap), encoding="utf-8")
