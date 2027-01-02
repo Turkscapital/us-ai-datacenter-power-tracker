@@ -57,7 +57,7 @@
     <div class="status-clocks">
       <span>NY <b data-clock="America/New_York">--:--:--</b></span>
       <span>UTC <b data-clock="UTC">--:--:--</b></span>
-      <span>Last updated <b>1 Jan 2027</b></span>
+      <span>Last updated <b>2 Jan 2027 02:20 UTC</b></span>
     </div>
   </div>
   <header class="mast">
@@ -76,12 +76,12 @@
     </div>
   </header>
   <main class="wrap page-main">
-    <p class="kicker">API / Data · vintage 27 December 2026</p>
+    <p class="kicker">API / Data · vintage 2 January 2027</p>
     <h1>Stable dataset endpoints</h1>
     <p>These static JSON and CSV files are the public data endpoints for this tracker. There is no separate query API and no sign-up. Fetch a file directly. Attribute Turks Capital Partners and the underlying EIA, PJM, ERCOT, and FERC publications.</p>
     <div class="table-wrap">
       <table>
-        <caption>Dataset vintage 27 December 2026. JSON is the documented endpoint. CSV is the same table for spreadsheets.</caption>
+        <caption>Dataset vintage 2 January 2027. JSON is the documented endpoint. CSV is the same table for spreadsheets.</caption>
         <thead><tr><th>Dataset</th><th>JSON endpoint</th><th>CSV</th></tr></thead>
         <tbody>
           <tr><td>Regional markets</td><td><a href="/data/regional-markets.json">/data/regional-markets.json</a></td><td><a href="/data/regional-markets.csv" download>CSV</a></td></tr>
@@ -92,12 +92,13 @@
           <tr><td>Henry Hub monthly</td><td><a href="/data/eia-henry-hub-monthly.json">/data/eia-henry-hub-monthly.json</a></td><td><a href="/data/eia-henry-hub-monthly.csv" download>CSV</a></td></tr>
           <tr><td>EIA heat rates</td><td><a href="/data/eia-heat-rates.json">/data/eia-heat-rates.json</a></td><td><a href="/data/eia-heat-rates.csv" download>CSV</a></td></tr>
           <tr><td>Source catalog</td><td><a href="/data/sources.json">/data/sources.json</a></td><td>—</td></tr>
+          <tr><td>Live snapshot</td><td><a href="/data/live-snapshot.json">/data/live-snapshot.json</a></td><td>—</td></tr>
         </tbody>
       </table>
     </div>
 
     <h2>Cite this data</h2>
-    <p class="cite" id="citationText">Turks Capital Partners. “U.S. AI Data Center Power &amp; PJM Grid / Behind-the-Meter Natural Gas Tracker.” Dataset vintage 27 December 2026. https://data.turkscapital.com. Primary sources: U.S. Energy Information Administration, PJM Interconnection, ERCOT, and the Federal Energy Regulatory Commission.</p>
+    <p class="cite" id="citationText">Turks Capital Partners. “U.S. AI Data Center Power &amp; PJM Grid / Behind-the-Meter Natural Gas Tracker.” Dataset vintage 2 January 2027. https://data.turkscapital.com. Primary sources: U.S. Energy Information Administration, PJM Interconnection, ERCOT, and the Federal Energy Regulatory Commission.</p>
     <button type="button" id="copyCite">Copy citation</button>
 
     <h2>Embed the headline stats</h2>
@@ -106,13 +107,13 @@
     <button type="button" id="copyEmbed">Copy embed snippet</button>
     <p><a href="/embed">Open the widget</a></p>
 
-    <h2>Update feed</h2>
-    <p>Site updates are listed in the Atom feed at <a href="/feed.xml">/feed.xml</a>. Entries come from the repository history and the published dataset vintage.</p>
+    <h2>Refresh feed</h2>
+    <p>The Atom feed at <a href="/feed.xml">/feed.xml</a> records the latest successful dataset refresh timestamp. Headline figures and the site-wide vintage come from that refresh.</p>
   </main>
   <footer>
     <div class="wrap">
       <p>Turks Capital Partners · <a href="https://www.turkscapital.com/adam-hochfelder">Adam Hochfelder</a> · <a href="https://www.turkscapital.com/data-centers">Data centers</a> · <a href="https://github.com/Turkscapital/us-ai-datacenter-power-tracker">GitHub</a></p>
-      <p><a href="/">Tracker</a> · <a href="/sources">Sources</a> · <a href="/methodology">Methodology</a> · Dataset vintage 27 December 2026</p>
+      <p><a href="/">Tracker</a> · <a href="/sources">Sources</a> · <a href="/methodology">Methodology</a> · Dataset vintage 2 January 2027</p>
     </div>
   </footer>
   <script src="/js/tracker.js"></script>

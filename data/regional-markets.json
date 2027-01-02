@@ -1,43 +1,44 @@
 {
   "dataset": "Regional power-market comparison",
-  "vintage": "2026-12-27",
+  "vintage": "2027-01-02",
+  "price_as_of": "2026-12-31",
   "rows": [
     {
       "region": "PJM",
       "market": "PJM Interconnection capacity and energy markets",
-      "wholesale_power_usd_per_mwh": 28.17,
+      "wholesale_power_usd_per_mwh": 37.35,
       "power_point": "Western Hub (PJM), EIA Mid-Atlantic day-ahead snapshot",
-      "gas_usd_per_mmbtu": 1.22,
+      "gas_usd_per_mmbtu": 1.84,
       "gas_point": "TETCO-M3, EIA Mid-Atlantic day-ahead snapshot",
-      "price_vintage": "2026-12-23",
+      "price_vintage": "2026-12-31",
       "large_load_or_pipeline": "2026 forecast summer peak 156,373 MW in 2026 and 183,008 MW in 2030. Table B-9b total load associated with adjustments: 11,469 MW in 2026 and 38,805 MW in 2030.",
-      "capacity_or_adequacy": "2028/2029 BRA RTO clearing price $325.00/MW-day. RPM installed reserve margin 14.4%.",
+      "capacity_or_adequacy": "2029/2030 BRA RTO clearing price $337.83/MW-day. RPM installed reserve margin 7.1%.",
       "queue_or_study": "Generation queue as of 2026-11-18: 430 projects and 47.5 GW with agreements; 801 projects and 194.5 GW under study. Published cycle duration about 690 days. This is a generation interconnection queue, not a large-load queue.",
-      "gas_context": "Appalachian production sits inside the PJM footprint. EIA's 2026-12-23 snapshot prices Mid-Atlantic gas at TETCO-M3, not at Eastern Gas South.",
-      "source_urls": "https://www.eia.gov/TodayinEnergy/prices.php | https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf | https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx | https://www.pjm.com/-/media/DotCom/planning/services-requests/interconnection-state-level-statistics.pdf"
+      "gas_context": "Appalachian production sits inside the PJM footprint. EIA's 2026-12-31 snapshot prices Mid-Atlantic gas at TETCO-M3, not at Eastern Gas South.",
+      "source_urls": "https://www.eia.gov/todayinenergy/prices.php | https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf | https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx | https://www.pjm.com/-/media/DotCom/planning/services-requests/interconnection-state-level-statistics.pdf"
     },
     {
       "region": "ERCOT",
       "market": "ERCOT energy-only market; large-load interconnection process",
-      "wholesale_power_usd_per_mwh": 14.5,
+      "wholesale_power_usd_per_mwh": 14.25,
       "power_point": "Houston Zone, EIA Houston day-ahead snapshot",
-      "gas_usd_per_mmbtu": 2.01,
+      "gas_usd_per_mmbtu": 1.62,
       "gas_point": "Houston Ship Channel, EIA Houston day-ahead snapshot",
-      "price_vintage": "2026-12-23",
+      "price_vintage": "2026-12-31",
       "large_load_or_pipeline": "Batch Zero verification as of 2026-12-10: 344 large loads and 180,072 MW qualified; 18 loads and 11,237 MW disqualified. June 2026 tracking cited in July 29, 2026 Senate testimony: about 474 GW of large loads, of which data centers were 420,812 MW (90.2%).",
       "capacity_or_adequacy": "ERCOT does not operate a PJM-style capacity auction. Adequacy is an energy-market and reserve question.",
       "queue_or_study": "Batch Zero study report scheduled for 2027-10-08 in ERCOT's December 17, 2026 PUC presentation. Energization approvals for verified Base Load resumed 2026-12-18.",
-      "gas_context": "Permian and Gulf Coast supply. EIA's 2026-12-23 Houston snapshot uses Houston Ship Channel, not Waha.",
-      "source_urls": "https://www.eia.gov/TodayinEnergy/prices.php | https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf | https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf | https://www.ercot.com/services/comm/mkt_notices/M-E121826-01"
+      "gas_context": "Permian and Gulf Coast supply. EIA's 2026-12-31 Houston snapshot uses Houston Ship Channel, not Waha.",
+      "source_urls": "https://www.eia.gov/todayinenergy/prices.php | https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf | https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf"
     },
     {
       "region": "MISO",
       "market": "MISO energy and capacity construct",
-      "wholesale_power_usd_per_mwh": 21.31,
+      "wholesale_power_usd_per_mwh": 24.62,
       "power_point": "Illinois Hub (MISO), EIA Midwest day-ahead snapshot",
-      "gas_usd_per_mmbtu": 2.03,
+      "gas_usd_per_mmbtu": 1.9,
       "gas_point": "Chicago Citygate, EIA Midwest day-ahead snapshot",
-      "price_vintage": "2026-12-23",
+      "price_vintage": "2026-12-31",
       "large_load_or_pipeline": "Not published in the cited primary sources for this vintage.",
       "capacity_or_adequacy": "No MISO capacity auction clearing price is included in this vintage.",
       "queue_or_study": "No MISO interconnection-queue wait time is included in this vintage.",
@@ -47,11 +48,11 @@
     {
       "region": "SERC / Southeast",
       "market": "Mostly bilateral Southeast markets; EIA publishes selected hub snapshots",
-      "wholesale_power_usd_per_mwh": 23.5,
+      "wholesale_power_usd_per_mwh": 17.5,
       "power_point": "Entergy, EIA Louisiana day-ahead snapshot. This is not a SERC-wide price.",
-      "gas_usd_per_mmbtu": 2.7,
+      "gas_usd_per_mmbtu": 2.61,
       "gas_point": "Henry Hub, EIA Louisiana day-ahead snapshot",
-      "price_vintage": "2026-12-23",
+      "price_vintage": "2026-12-31",
       "large_load_or_pipeline": "Not published in the cited primary sources for this vintage.",
       "capacity_or_adequacy": "No single SERC capacity clearing price is published on the cited EIA, PJM, ERCOT, or FERC pages.",
       "queue_or_study": "No SERC-wide queue wait time is included in this vintage.",
@@ -61,11 +62,11 @@
     {
       "region": "WECC",
       "market": "Western interconnection; CAISO and bilateral hubs",
-      "wholesale_power_usd_per_mwh": 33.75,
-      "power_point": "SP-15 (CAISO), EIA Southern California day-ahead snapshot. NP-15 printed $51.00/MWh the same day.",
-      "gas_usd_per_mmbtu": 2.95,
-      "gas_point": "SoCal Border, EIA Southern California day-ahead snapshot. PG&E Citygate printed $3.54/MMBtu the same day.",
-      "price_vintage": "2026-12-23",
+      "wholesale_power_usd_per_mwh": 39.03,
+      "power_point": "SP-15 (CAISO), EIA Southern California day-ahead snapshot. NP-15 printed $48.06/MWh the same day.",
+      "gas_usd_per_mmbtu": 2.39,
+      "gas_point": "SoCal Border, EIA Southern California day-ahead snapshot. PG&E Citygate printed $3.08/MMBtu the same day.",
+      "price_vintage": "2026-12-31",
       "large_load_or_pipeline": "Not published in the cited primary sources for this vintage.",
       "capacity_or_adequacy": "No WECC-wide capacity clearing price is included in this vintage.",
       "queue_or_study": "No WECC-wide queue wait time is included in this vintage.",
@@ -76,27 +77,27 @@
       "region": "SPP",
       "market": "Southwest Power Pool",
       "wholesale_power_usd_per_mwh": "",
-      "power_point": "EIA's 2026-12-23 select spot table does not publish an SPP hub.",
+      "power_point": "EIA's 2026-12-31 select spot table does not publish an SPP hub.",
       "gas_usd_per_mmbtu": "",
-      "gas_point": "EIA's 2026-12-23 select spot table does not publish an SPP gas hub.",
-      "price_vintage": "2026-12-23",
+      "gas_point": "EIA's 2026-12-31 select spot table does not publish an SPP gas hub.",
+      "price_vintage": "2026-12-31",
       "large_load_or_pipeline": "Not published in the cited primary sources for this vintage.",
       "capacity_or_adequacy": "No SPP capacity clearing price is included in this vintage.",
       "queue_or_study": "No SPP queue wait time is included in this vintage.",
       "gas_context": "Use a delivered-gas price specific to the site. The calculator accepts a user-entered hub price.",
-      "source_urls": "https://www.eia.gov/TodayinEnergy/prices.php"
+      "source_urls": "https://www.eia.gov/todayinenergy/prices.php"
     }
   ],
   "sources": [
     {
       "name": "EIA Today in Energy Daily Prices",
-      "date": "2026-12-23",
-      "url": "https://www.eia.gov/TodayinEnergy/prices.php"
+      "date": "2026-12-31",
+      "url": "https://www.eia.gov/todayinenergy/prices.php"
     },
     {
-      "name": "PJM 2028/2029 Base Residual Auction Report",
-      "date": "2026-07-14",
-      "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf"
+      "name": "PJM 2029/2030 Base Residual Auction results",
+      "date": "2026-12-22",
+      "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf"
     },
     {
       "name": "ERCOT Batch Zero Eligibility Verification and Audit Report, Table 1",

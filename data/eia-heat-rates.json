@@ -1,9 +1,9 @@
 {
   "dataset": "EIA average tested heat rates, natural gas, full load, weighted by net summer capacity",
-  "vintage": "2026-12-27",
+  "vintage": "2027-01-02",
   "source": {
     "name": "EIA Electric Power Annual, Table 8.2, average tested heat rates",
-    "date": "2026",
+    "date": "2025",
     "url": "https://www.eia.gov/electricity/annual/html/epa_08_02.html"
   },
   "rows": [
