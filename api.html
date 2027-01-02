@@ -32,6 +32,7 @@
     "@context": "https://schema.org",
     "@type": "DataCatalog",
     "name": "Turks Capital Partners U.S. AI data center power tracker datasets",
+    "description": "Catalog of power and energy datasets published by Turks Capital Partners for underwriting natural gas-powered digital infrastructure, sourced from EIA, PJM, ERCOT and FERC.",
     "url": "https://data.turkscapital.com/api",
     "publisher": {
       "@type": "Organization",
@@ -39,13 +40,13 @@
       "name": "Turks Capital Partners"
     },
     "dataset": [
-      { "@type": "Dataset", "name": "Regional power-market comparison", "url": "https://data.turkscapital.com/data/regional-markets.json" },
-      { "@type": "Dataset", "name": "PJM Base Residual Auction RTO clearing prices", "url": "https://data.turkscapital.com/data/pjm-bra-clearing-prices.json" },
-      { "@type": "Dataset", "name": "PJM RTO summer peak forecast and large-load adjustments", "url": "https://data.turkscapital.com/data/pjm-load-forecast.json" },
-      { "@type": "Dataset", "name": "ERCOT large-load interconnection figures", "url": "https://data.turkscapital.com/data/ercot-large-loads.json" },
-      { "@type": "Dataset", "name": "EIA Henry Hub monthly average spot price", "url": "https://data.turkscapital.com/data/eia-henry-hub-monthly.json" },
-      { "@type": "Dataset", "name": "EIA average tested heat rates, natural gas", "url": "https://data.turkscapital.com/data/eia-heat-rates.json" },
-      { "@type": "Dataset", "name": "Primary source catalog for the tracker vintage", "url": "https://data.turkscapital.com/data/sources.json" }
+      { "@type": "Dataset", "name": "Regional power-market comparison", "description": "Regional comparison using EIA daily price snapshots and PJM and ERCOT primary publications.", "url": "https://data.turkscapital.com/data/regional-markets.json" },
+      { "@type": "Dataset", "name": "PJM Base Residual Auction RTO clearing prices", "description": "RTO resource clearing prices, cleared UCAP, and reserve margins from PJM Base Residual Auction reports.", "url": "https://data.turkscapital.com/data/pjm-bra-clearing-prices.json" },
+      { "@type": "Dataset", "name": "PJM RTO summer peak forecast and large-load adjustments", "description": "PJM summer peak forecasts and large-load adjustments from the PJM 2026 Long-Term Load Forecast tables.", "url": "https://data.turkscapital.com/data/pjm-load-forecast.json" },
+      { "@type": "Dataset", "name": "ERCOT large-load interconnection figures", "description": "ERCOT Batch Zero eligibility verification results and earlier large-load tracking figures.", "url": "https://data.turkscapital.com/data/ercot-large-loads.json" },
+      { "@type": "Dataset", "name": "EIA Henry Hub monthly average spot price", "description": "Henry Hub monthly average natural gas spot prices from EIA, in USD per MMBtu.", "url": "https://data.turkscapital.com/data/eia-henry-hub-monthly.json" },
+      { "@type": "Dataset", "name": "EIA average tested heat rates, natural gas", "description": "EIA Electric Power Annual Table 8.2 average tested heat rates for natural gas generation.", "url": "https://data.turkscapital.com/data/eia-heat-rates.json" },
+      { "@type": "Dataset", "name": "Primary source catalog for the tracker vintage", "description": "Catalog of primary EIA, PJM, ERCOT, and FERC publications used for the 2 January 2027 dataset vintage.", "url": "https://data.turkscapital.com/data/sources.json" }
     ]
   }
   </script>
