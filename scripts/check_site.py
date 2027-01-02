@@ -73,6 +73,16 @@ def main():
             raise SystemExit("controlled URL missing from index: " + url)
     if "gas-powered digital infrastructure" not in index:
         raise SystemExit("required phrase missing")
+    if "<h1>Power &amp; Energy Tracker</h1>" not in index:
+        raise SystemExit("homepage H1 missing")
+    if "Underwriting natural gas-powered digital infrastructure. Clearing prices and queue stats from EIA, PJM, ERCOT, or FERC." not in index:
+        raise SystemExit("homepage intro missing")
+    if '<p class="meta">Published by Turks Capital Partners.</p>' not in index:
+        raise SystemExit("homepage byline missing")
+    if "We publish this tracker so energy journalists" in index:
+        raise SystemExit("old homepage intro remains")
+    if index.count('href="https://www.turkscapital.com/adam-hochfelder">Adam Hochfelder, Co-Founder and Principal</a>') != 1:
+        raise SystemExit("homepage body must contain exactly one Adam Hochfelder profile link")
     if "application/ld+json" not in index:
         raise SystemExit("JSON-LD missing")
     if "What changed" in index or 'class="changelog"' in index:
