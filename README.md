@@ -6,7 +6,7 @@ Published by **[Turks Capital Partners](https://www.turkscapital.com/data-center
 
 Turks Capital Partners is a privately held investment firm. We invest in and develop data centers and gas-powered digital infrastructure. We publish this tracker as an open research reference for investors, lenders, utilities, developers, journalists, and analysts who follow the power and natural gas supply behind U.S. AI data centers.
 
-Dataset vintage: 2 January 2027. Last successful refresh: 2 January 2027 02:20 UTC.
+Dataset vintage: 2 January 2027. Last successful refresh: 2 January 2027 02:26 UTC.
 
 ## What the tracker covers
 

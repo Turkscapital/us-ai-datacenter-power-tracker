@@ -4,13 +4,13 @@
   <link href="https://data.turkscapital.com/feed.xml" rel="self"/>
   <link href="https://data.turkscapital.com/"/>
   <id>https://data.turkscapital.com/</id>
-  <updated>2027-01-02T02:20:00Z</updated>
+  <updated>2027-01-02T02:26:22Z</updated>
   <author><name>Turks Capital Partners</name></author>
   <entry>
     <title>Dataset refresh 2 January 2027</title>
     <link href="https://data.turkscapital.com/"/>
     <id>https://data.turkscapital.com/#refresh-2027-01-02</id>
-    <updated>2027-01-02T02:20:00Z</updated>
-    <summary>Automated refresh of EIA, PJM, ERCOT, and FERC figures. Dataset vintage 2 January 2027. Last successful refresh 2 January 2027 02:20 UTC.</summary>
+    <updated>2027-01-02T02:26:22Z</updated>
+    <summary>Automated refresh of EIA, PJM, ERCOT, and FERC figures. Dataset vintage 2 January 2027. Last successful refresh 2 January 2027 02:26 UTC.</summary>
   </entry>
 </feed>
