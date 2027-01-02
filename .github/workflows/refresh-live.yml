@@ -1,0 +1,44 @@
+name: Refresh live tracker
+
+on:
+  schedule:
+    # EIA daily prices typically post on weekday mornings U.S. Eastern.
+    - cron: "20 13 * * *"
+    - cron: "20 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install parsers
+        run: pip install -r requirements.txt
+
+      - name: Fetch public sources and rewrite datasets
+        run: python3 scripts/refresh_live.py
+
+      - name: Check site constraints
+        run: python3 scripts/check_site.py
+
+      - name: Commit refresh when figures or vintage changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data index.html about.html methodology.html sources.html api.html embed.html adam-hochfelder.html feed.xml sitemap.xml README.md
+          if git diff --cached --quiet; then
+            echo "No dataset or page changes to commit."
+            exit 0
+          fi
+          git commit -m "Refresh live tracker datasets from EIA, PJM, and ERCOT"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

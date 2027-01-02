@@ -1,6 +1,7 @@
 {
   "dataset": "PJM RTO summer peak forecast and large-load adjustments",
-  "vintage": "2026-12-27",
+  "vintage": "2027-01-02",
+  "publication_vintage": "2026-01-14; Table B-9 updated 2026-02-06",
   "rows": [
     {
       "year": 2026,
@@ -192,28 +193,11 @@
       "vintage": "2026-01-14; Table B-9 updated 2026-02-06"
     }
   ],
-  "notes": [
-    "Summer peak values are non-coincident unrestricted peaks from Table B-1.",
-    "Table B-9 adjustments above embedded were updated by PJM on 2026-02-06.",
-    "Table B-9 and B-9b are large-load adjustments. PJM states that adjusted zones include data-center growth. The tables are not a pure data-center census.",
-    "The 2025 forecast, cited separately, attributed about 30 GW of about 32 GW of peak-load growth from 2024 to 2030 to data centers."
-  ],
   "sources": [
     {
-      "name": "PJM 2026 Long-Term Load Forecast Report and tables",
-      "date": "2026-01-14",
-      "url": "https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf",
-      "tables_url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx"
-    },
-    {
-      "name": "PJM Critical Issue Fast Path large-load problem statement",
-      "date": "2025-10-01",
-      "url": "https://www.pjm.com/-/media/DotCom/committees-groups/cifp-lla/2025/20251001/20251001-item-03---critical-issue-fast-path---large-load-additions---revised-problem-statement.pdf"
-    },
-    {
-      "name": "PJM 2025 Long-Term Load Forecast Report",
-      "date": "2025-01-24",
-      "url": "https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2025-load-report.pdf"
+      "name": "PJM 2026 Long-Term Load Forecast tables",
+      "date": "2026-01-14; Table B-9 updated 2026-02-06",
+      "url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx"
     }
   ]
 }

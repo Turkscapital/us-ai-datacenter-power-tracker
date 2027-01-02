@@ -1,6 +1,6 @@
 {
   "dataset": "ERCOT large-load interconnection figures",
-  "vintage": "2026-12-27",
+  "vintage": "2027-01-02",
   "rows": [
     {
       "metric": "Qualified Batch Zero large loads",
@@ -62,16 +62,6 @@
       "name": "ERCOT Batch Zero Eligibility Verification and Audit Report, Table 1",
       "date": "2026-12-10",
       "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf"
-    },
-    {
-      "name": "ERCOT Senate testimony, large load interconnection requests as of June 2026",
-      "date": "2026-07-29",
-      "url": "https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf"
-    },
-    {
-      "name": "ERCOT Market Notice M-E121826-01",
-      "date": "2026-12-18",
-      "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01"
     }
   ]
 }

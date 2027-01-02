@@ -72,7 +72,7 @@
           "@id": "https://www.turkscapital.com/#organization"
         },
         "description": "Interactive research tracker of U.S. data center power markets, PJM capacity auctions, ERCOT large loads, EIA gas and power prices, and FERC co-location policy.",
-        "dateModified": "2027-01-01"
+        "dateModified": "2027-01-02"
       },
       {
         "@type": "Dataset",
@@ -252,7 +252,7 @@
       {
         "@type": "Dataset",
         "name": "Primary source catalog for the tracker vintage",
-        "description": "Catalog of primary EIA, PJM, ERCOT, and FERC publications used for the 27 December 2026 dataset vintage.",
+        "description": "Catalog of primary EIA, PJM, ERCOT, and FERC publications used for the 2 January 2027 dataset vintage.",
         "url": "https://data.turkscapital.com/data/sources.json",
         "publisher": {
           "@id": "https://www.turkscapital.com/#organization"
@@ -279,7 +279,7 @@
     <div class="status-clocks">
       <span>NY <b data-clock="America/New_York">--:--:--</b></span>
       <span>UTC <b data-clock="UTC">--:--:--</b></span>
-      <span>Last updated <b>27 Dec 2026</b></span>
+      <span>Last updated <b>2 Jan 2027 02:20 UTC</b></span>
     </div>
   </div>
   <header class="mast">
@@ -295,7 +295,7 @@
     </div>
   </header>
   <main class="wrap page-main">
-    <p class="kicker">Methodology · vintage 27 December 2026</p>
+    <p class="kicker">Methodology · vintage 2 January 2027</p>
     <h1>Sources, formulas, and limits</h1>
     <p>We compile this tracker from public primary sources. We do not interpolate missing regional statistics, and we do not treat a secondary summary as a substitute for the issuing agency.</p>
 
@@ -305,7 +305,7 @@
       <li>PJM summer peaks and large-load adjustments come from the 2026 Long-Term Load Forecast tables posted with the 14 January 2026 report. Table B-9 was updated by PJM on 6 February 2026.</li>
       <li>PJM generation-queue totals and the approximately 690-day cycle come from PJM’s interconnection queue update dated 18 November 2026.</li>
       <li>ERCOT Batch Zero counts come from Table 1 of the 10 December 2026 verification report. The June 2026 large-load tracking figures come from ERCOT’s 29 July 2026 Senate testimony.</li>
-      <li>Henry Hub monthly averages come from EIA’s history table released 23 December 2026. Regional day-ahead power and gas snapshots come from EIA’s Daily Prices page dated 23 December 2026. EIA states that those spot prices are republished from SNL Energy.</li>
+      <li>Henry Hub monthly averages come from EIA’s history table. Regional day-ahead power and gas snapshots come from EIA’s Daily Prices page. EIA states that those spot prices are republished from SNL Energy. A scheduled refresh reads those pages and writes the dataset vintage from the refresh timestamp. Periodic publications keep their own as-of dates beside the figure.</li>
       <li>Heat rates come from EIA Electric Power Annual Table 8.2, 2025 average tested heat rates.</li>
       <li>Regulatory dates come from FERC orders, FERC notices, PJM filings, and ERCOT notices linked on the tracker.</li>
     </ul>
@@ -336,14 +336,14 @@ Capacity $/MWh = ($/MW-day × 365) / (8760 × capacity factor)
 Years saved = max(0, grid wait years − BTM years)</pre>
 
     <h2>Citation</h2>
-    <p>Turks Capital Partners. “U.S. AI Data Center Power &amp; PJM Grid / Behind-the-Meter Natural Gas Tracker.” Dataset vintage 27 December 2026.</p>
+    <p>Turks Capital Partners. “U.S. AI Data Center Power &amp; PJM Grid / Behind-the-Meter Natural Gas Tracker.” Dataset vintage 2 January 2027.</p>
     <p>Firm pages: <a href="https://www.turkscapital.com/adam-hochfelder">Adam Hochfelder</a>, <a href="https://www.turkscapital.com/data-centers">data centers</a>, <a href="https://adamcraighochfelder.com">adamcraighochfelder.com</a>, <a href="https://adamhochfelder.net">adamhochfelder.net</a>, <a href="https://www.linkedin.com/company/turks-capital-partners/">LinkedIn</a>.</p>
     <p>Profiles: <a href="https://data.turkscapital.com/adam-hochfelder">Adam Hochfelder, Co-Founder &amp; Principal, Turks Capital Partners</a> · <a href="https://adamcraighochfelder.com/about/">About Adam Hochfelder</a></p>
   </main>
   <footer>
     <div class="wrap">
       <p>Turks Capital Partners · <a href="https://www.turkscapital.com/adam-hochfelder">Adam Hochfelder</a> · <a href="https://www.turkscapital.com/data-centers">Data centers</a> · <a href="https://github.com/Turkscapital/us-ai-datacenter-power-tracker">GitHub</a></p>
-      <p><a href="/">Tracker</a> · <a href="/about">About</a> · Dataset vintage 27 December 2026</p>
+      <p><a href="/">Tracker</a> · <a href="/about">About</a> · Dataset vintage 2 January 2027</p>
     </div>
   </footer>
   <script src="/js/tracker.js"></script>

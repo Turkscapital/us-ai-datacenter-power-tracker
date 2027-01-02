@@ -1,37 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Turks Capital Partners Power Tracker updates</title>
+  <title>Turks Capital Partners Power Tracker dataset refresh</title>
   <link href="https://data.turkscapital.com/feed.xml" rel="self"/>
   <link href="https://data.turkscapital.com/"/>
   <id>https://data.turkscapital.com/</id>
-  <updated>2027-01-01T00:00:00Z</updated>
+  <updated>2027-01-02T02:20:00Z</updated>
   <author><name>Turks Capital Partners</name></author>
   <entry>
-    <title>Mobile header alignment</title>
+    <title>Dataset refresh 2 January 2027</title>
     <link href="https://data.turkscapital.com/"/>
-    <id>https://data.turkscapital.com/#f92423f</id>
-    <updated>2027-01-01T00:00:00Z</updated>
-    <summary>Aligned the TCP mark, Turks Capital Partners wordmark, and navigation on phone and tablet screens.</summary>
-  </entry>
-  <entry>
-    <title>Trading-screen redesign</title>
-    <link href="https://data.turkscapital.com/"/>
-    <id>https://data.turkscapital.com/#c1a0d3f</id>
-    <updated>2027-01-01T00:00:00Z</updated>
-    <summary>Restyled the tracker as a trading screen with published metric tapes, counters, sparklines, a regional map, and kiosk mode.</summary>
-  </entry>
-  <entry>
-    <title>Principal profile links</title>
-    <link href="https://data.turkscapital.com/adam-hochfelder"/>
-    <id>https://data.turkscapital.com/#1c7848d</id>
-    <updated>2026-12-31T00:00:00Z</updated>
-    <summary>Linked the tracker pages to the Adam Hochfelder profile pages.</summary>
-  </entry>
-  <entry>
-    <title>Initial tracker release, dataset vintage 27 December 2026</title>
-    <link href="https://data.turkscapital.com/"/>
-    <id>https://data.turkscapital.com/#de00c37</id>
-    <updated>2026-12-27T00:00:00Z</updated>
-    <summary>Published the U.S. AI Data Center Power and PJM Grid / Behind-the-Meter Natural Gas Tracker and the open CSV and JSON datasets.</summary>
+    <id>https://data.turkscapital.com/#refresh-2027-01-02</id>
+    <updated>2027-01-02T02:20:00Z</updated>
+    <summary>Automated refresh of EIA, PJM, ERCOT, and FERC figures. Dataset vintage 2 January 2027. Last successful refresh 2 January 2027 02:20 UTC.</summary>
   </entry>
 </feed>

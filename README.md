@@ -6,7 +6,7 @@ Published by **[Turks Capital Partners](https://www.turkscapital.com/data-center
 
 Turks Capital Partners is a privately held investment firm. We invest in and develop data centers and gas-powered digital infrastructure. We publish this tracker as an open research reference for investors, lenders, utilities, developers, journalists, and analysts who follow the power and natural gas supply behind U.S. AI data centers.
 
-Dataset vintage: 27 December 2026.
+Dataset vintage: 2 January 2027. Last successful refresh: 2 January 2027 02:20 UTC.
 
 ## What the tracker covers
 
@@ -61,11 +61,14 @@ Each dataset is published as a static CSV and JSON file in [`data/`](data/), wit
 | EIA heat rates | [eia-heat-rates.csv](data/eia-heat-rates.csv) | [eia-heat-rates.json](data/eia-heat-rates.json) | 2025 average tested heat rates by prime mover |
 | Source index | — | [sources.json](data/sources.json) | Index of primary sources and vintages |
 
-Rebuild the datasets from the source compilation with:
+Refresh the live datasets from EIA, PJM, and ERCOT with:
 
 ```bash
-python3 scripts/build_datasets.py
+pip install -r requirements.txt
+python3 scripts/refresh_live.py
 ```
+
+A GitHub Action runs the same refresh twice daily and commits the updated JSON, CSV, and page vintages to `main`. Periodic publications keep their source as-of dates. The site-wide vintage is the timestamp of the last successful refresh.
 
 ## Behind-the-meter natural gas calculator methodology
 
@@ -111,7 +114,7 @@ Then open `http://127.0.0.1:4173`. The build writes the static site to `public/`
 
 ## Citation
 
-> Turks Capital Partners. "U.S. AI Data Center Power & PJM Grid / Behind-the-Meter Natural Gas Tracker." Dataset vintage 27 December 2026. https://data.turkscapital.com. Primary sources: U.S. Energy Information Administration, PJM Interconnection, ERCOT, and the Federal Energy Regulatory Commission.
+> Turks Capital Partners. "U.S. AI Data Center Power & PJM Grid / Behind-the-Meter Natural Gas Tracker." Dataset vintage 2 January 2027. https://data.turkscapital.com. Primary sources: U.S. Energy Information Administration, PJM Interconnection, ERCOT, and the Federal Energy Regulatory Commission.
 
 Underlying publications remain the work of EIA, PJM, ERCOT, and FERC. Please cite those primary sources together with this compilation.
 

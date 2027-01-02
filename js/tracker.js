@@ -441,13 +441,63 @@
     }
   }
 
+  function applyLiveSnapshot(snap) {
+    if (!snap) return;
+    if (snap.henry_hub) {
+      hubs.henry.price = snap.henry_hub.latest_price;
+      hubs.henry.note = "EIA monthly average, " + snap.henry_hub.latest_month + ", released " + snap.henry_hub.release_date + ".";
+    }
+    if (snap.henry_hub_daily) {
+      hubs.henryDaily.price = snap.henry_hub_daily.price;
+      hubs.henryDaily.note = "EIA Henry Hub daily spot, " + snap.henry_hub_daily.date + ".";
+    }
+    const spots = snap.eia_prices && snap.eia_prices.spots;
+    if (spots) {
+      if (spots["Mid-Atlantic"]) {
+        hubs.tetco.price = spots["Mid-Atlantic"].gas;
+        hubs.tetco.note = "EIA Mid-Atlantic snapshot, " + snap.eia_prices.as_of + ".";
+        regions.pjm.gas = spots["Mid-Atlantic"].gas;
+        regions.pjm.power = spots["Mid-Atlantic"].power;
+      }
+      if (spots.Houston) {
+        hubs.hsc.price = spots.Houston.gas;
+        hubs.hsc.note = "EIA Houston snapshot, " + snap.eia_prices.as_of + ".";
+        regions.ercot.gas = spots.Houston.gas;
+        regions.ercot.power = spots.Houston.power;
+      }
+      if (spots.Midwest) {
+        hubs.chicago.price = spots.Midwest.gas;
+        hubs.chicago.note = "EIA Midwest snapshot, " + snap.eia_prices.as_of + ".";
+        regions.miso.gas = spots.Midwest.gas;
+        regions.miso.power = spots.Midwest.power;
+      }
+      if (spots.Louisiana) {
+        regions.serc.gas = spots.Louisiana.gas;
+        regions.serc.power = spots.Louisiana.power;
+      }
+      if (spots["Southern CA"]) {
+        regions.wecc.gas = spots["Southern CA"].gas;
+        regions.wecc.power = spots["Southern CA"].power;
+      }
+    }
+    if (snap.bra && snap.bra.latest) {
+      regions.pjm.capacity = snap.bra.latest.price;
+    }
+    if (snap.vintage_long) {
+      document.querySelectorAll("[data-live-vintage]").forEach(function (el) {
+        el.textContent = snap.vintage_long;
+      });
+    }
+  }
+
   function loadDatasets() {
     const files = {
       bra: "/data/pjm-bra-clearing-prices.json",
       hh: "/data/eia-henry-hub-monthly.json",
       load: "/data/pjm-load-forecast.json",
       ercot: "/data/ercot-large-loads.json",
-      markets: "/data/regional-markets.json"
+      markets: "/data/regional-markets.json",
+      live: "/data/live-snapshot.json"
     };
     const entries = Object.keys(files);
     return Promise.all(entries.map(function (key) {
@@ -461,7 +511,8 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function startTracker(data) {
+    applyLiveSnapshot(data && data.live);
     bindDesk();
     if ($("calculator")) {
       ["loadMw", "capacityFactor", "heatRate", "gasPrice", "vom", "fixedOm", "capex", "wacc", "lifeYears", "gridWait", "btmYears", "gridPower", "capacityPrice"].forEach(function (id) {
@@ -495,8 +546,10 @@
         });
       });
     }
-    if ($("sparkBra") || $("loadMini")) {
-      loadDatasets().then(drawDeskCharts);
-    }
+    if (data) drawDeskCharts(data);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    loadDatasets().then(startTracker).catch(function () { startTracker(null); });
   });
 })();

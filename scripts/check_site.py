@@ -28,6 +28,8 @@ REQUIRED = [
     "data/ferc-pjm-timeline.json",
     "data/eia-henry-hub-monthly.json",
     "data/eia-heat-rates.json",
+    "data/live-snapshot.json",
+    "scripts/refresh_live.py",
     "og.jpg",
     "favicon.svg",
     "logo.png",
@@ -73,6 +75,16 @@ def main():
         raise SystemExit("required phrase missing")
     if "application/ld+json" not in index:
         raise SystemExit("JSON-LD missing")
+    if "What changed" in index or 'class="changelog"' in index:
+        raise SystemExit("changelog section must be removed from index.html")
+    snapshot = (ROOT / "data/live-snapshot.json").read_text(encoding="utf-8")
+    if '"vintage_long"' not in snapshot or '"refreshed_at"' not in snapshot:
+        raise SystemExit("live snapshot missing vintage fields")
+    vintage_long = __import__("json").loads(snapshot)["vintage_long"]
+    if f"Dataset vintage {vintage_long}" not in index:
+        raise SystemExit("index vintage does not match live snapshot")
+    if "27 December 2026" in index and vintage_long != "27 December 2026":
+        raise SystemExit("stale hardcoded vintage remains on index.html")
     for page in ("index.html", "about.html", "methodology.html"):
         html = (ROOT / page).read_text(encoding="utf-8")
         if html.count('property="og:title"') != 1:
