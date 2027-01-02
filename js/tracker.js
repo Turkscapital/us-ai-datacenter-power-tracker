@@ -5,13 +5,13 @@
 
   const hubs = {
     henry: { label: "Henry Hub", price: 3.03, note: "EIA monthly average, November 2026, released December 23, 2026." },
-    henryDaily: { label: "Henry Hub daily", price: 2.70, note: "EIA Louisiana snapshot, December 23, 2026. Gas point: Henry Hub." },
-    tetco: { label: "TETCO-M3", price: 1.22, note: "EIA Mid-Atlantic snapshot, December 23, 2026." },
-    hsc: { label: "Houston Ship Channel", price: 2.01, note: "EIA Houston snapshot, December 23, 2026." },
-    chicago: { label: "Chicago Citygate", price: 2.03, note: "EIA Midwest snapshot, December 23, 2026." },
-    egs: { label: "Eastern Gas South / Dominion South", price: null, note: "EIA's December 23, 2026 daily snapshot does not publish this hub. Enter a delivered price." },
-    tz5: { label: "Transco Zone 5", price: null, note: "EIA's December 23, 2026 daily snapshot does not publish this hub. Enter a delivered price." },
-    waha: { label: "Waha", price: null, note: "EIA's December 23, 2026 daily snapshot does not publish Waha. Enter a delivered price." }
+    henryDaily: { label: "Henry Hub daily", price: 2.70, note: "Latest EIA daily price for Henry Hub. EIA publishes on business days." },
+    tetco: { label: "TETCO-M3", price: 1.22, note: "Latest EIA daily price for TETCO-M3. EIA publishes on business days." },
+    hsc: { label: "Houston Ship Channel", price: 2.01, note: "Latest EIA daily price for Houston Ship Channel. EIA publishes on business days." },
+    chicago: { label: "Chicago Citygate", price: 2.03, note: "Latest EIA daily price for Chicago Citygate. EIA publishes on business days." },
+    egs: { label: "Eastern Gas South / Dominion South", price: null, note: "The latest EIA daily prices do not publish this hub. Enter a delivered price." },
+    tz5: { label: "Transco Zone 5", price: null, note: "The latest EIA daily prices do not publish this hub. Enter a delivered price." },
+    waha: { label: "Waha", price: null, note: "The latest EIA daily prices do not publish Waha. Enter a delivered price." }
   };
 
   const architectures = {
@@ -449,25 +449,30 @@
     }
     if (snap.henry_hub_daily) {
       hubs.henryDaily.price = snap.henry_hub_daily.price;
-      hubs.henryDaily.note = "EIA Henry Hub daily spot, " + snap.henry_hub_daily.date + ".";
+      hubs.henryDaily.note = "Latest EIA Henry Hub daily spot, " + snap.henry_hub_daily.date + ". EIA publishes on business days; the tracker picks up each new release automatically.";
     }
     const spots = snap.eia_prices && snap.eia_prices.spots;
+    const traded = snap.eia_prices && snap.eia_prices.traded_date;
+    const delivery = snap.eia_prices && (snap.eia_prices.delivery_date || snap.eia_prices.as_of);
+    const eiaStamp = traded && delivery
+      ? "Latest EIA daily price, traded " + traded + " for delivery " + delivery + ". EIA publishes on business days; the tracker picks up each new release automatically."
+      : "Latest EIA daily price. EIA publishes on business days; the tracker picks up each new release automatically.";
     if (spots) {
       if (spots["Mid-Atlantic"]) {
         hubs.tetco.price = spots["Mid-Atlantic"].gas;
-        hubs.tetco.note = "EIA Mid-Atlantic snapshot, " + snap.eia_prices.as_of + ".";
+        hubs.tetco.note = eiaStamp + " Gas point: TETCO-M3.";
         regions.pjm.gas = spots["Mid-Atlantic"].gas;
         regions.pjm.power = spots["Mid-Atlantic"].power;
       }
       if (spots.Houston) {
         hubs.hsc.price = spots.Houston.gas;
-        hubs.hsc.note = "EIA Houston snapshot, " + snap.eia_prices.as_of + ".";
+        hubs.hsc.note = eiaStamp + " Gas point: Houston Ship Channel.";
         regions.ercot.gas = spots.Houston.gas;
         regions.ercot.power = spots.Houston.power;
       }
       if (spots.Midwest) {
         hubs.chicago.price = spots.Midwest.gas;
-        hubs.chicago.note = "EIA Midwest snapshot, " + snap.eia_prices.as_of + ".";
+        hubs.chicago.note = eiaStamp + " Gas point: Chicago Citygate.";
         regions.miso.gas = spots.Midwest.gas;
         regions.miso.power = spots.Midwest.power;
       }

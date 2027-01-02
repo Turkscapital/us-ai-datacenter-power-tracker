@@ -87,6 +87,16 @@ def main():
         raise SystemExit("JSON-LD missing")
     if "What changed" in index or 'class="changelog"' in index:
         raise SystemExit("changelog section must be removed from index.html")
+    if "FERC and PJM co-location timeline" in index or 'class="timeline"' in index:
+        raise SystemExit("FERC and PJM co-location timeline must be removed from index.html")
+    if 'href="#pjm">PJM &amp; FERC</a>' not in index or 'id="pjm"' not in index:
+        raise SystemExit("PJM and FERC nav must still point at the remaining PJM section")
+    if "Latest EIA daily prices" not in index:
+        raise SystemExit("regional table must label the latest EIA daily prices")
+    for page in ("index.html", "api.html", "about.html", "methodology.html", "sources.html", "sitemap.xml"):
+        text = (ROOT / page).read_text(encoding="utf-8")
+        if "ferc-pjm-timeline" in text:
+            raise SystemExit(page + " must not link the removed timeline dataset")
     snapshot = (ROOT / "data/live-snapshot.json").read_text(encoding="utf-8")
     if '"vintage_long"' not in snapshot or '"refreshed_at"' not in snapshot:
         raise SystemExit("live snapshot missing vintage fields")

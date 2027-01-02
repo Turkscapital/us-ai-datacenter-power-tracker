@@ -2,9 +2,9 @@ name: Refresh live tracker
 
 on:
   schedule:
-    # EIA daily prices typically post on weekday mornings U.S. Eastern.
-    - cron: "20 13 * * *"
-    - cron: "20 21 * * *"
+    # EIA daily prices post on business days. ERCOT real-time and day-ahead
+    # prints update through the day, so the tracker refreshes every three hours.
+    - cron: "20 */3 * * *"
   workflow_dispatch:
 
 permissions:

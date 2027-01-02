@@ -6,7 +6,7 @@ Published by **[Turks Capital Partners](https://www.turkscapital.com/data-center
 
 Turks Capital Partners is a privately held investment firm. We invest in and develop data centers and gas-powered digital infrastructure. We publish this tracker as an open research reference for investors, lenders, utilities, developers, journalists, and analysts who follow the power and natural gas supply behind U.S. AI data centers.
 
-Dataset vintage: 2 January 2027. Last successful refresh: 2 January 2027 02:26 UTC.
+Dataset vintage: 2 January 2027. Last successful refresh: 2 January 2027 04:41 UTC.
 
 ## What the tracker covers
 
@@ -14,7 +14,6 @@ Dataset vintage: 2 January 2027. Last successful refresh: 2 January 2027 02:26 U
 - **PJM capacity auctions:** Base Residual Auction (BRA) RTO clearing prices from delivery year 2016/2017 through 2028/2029, with cleared UCAP and reserve margins.
 - **PJM load forecast:** Summer peak forecasts and large-load adjustments from the PJM 2026 Long-Term Load Forecast.
 - **ERCOT large loads:** Batch Zero eligibility verification results and earlier large-load tracking figures.
-- **FERC and PJM co-location record:** A dated timeline of orders, complaints, and filings on large loads co-located at generating facilities.
 - **Behind-the-meter natural gas calculator:** An engineering illustration that compares on-site gas-fired generation with grid power and capacity costs.
 
 ## Verified headline figures
@@ -44,7 +43,6 @@ Every clearing price, queue statistic, forecast figure, and regulatory date come
 | Regional power and gas snapshot | [EIA Daily Prices](https://www.eia.gov/TodayinEnergy/prices.php) | 23 December 2026 |
 | Henry Hub outlook and gas share of generation | [EIA STEO](https://www.eia.gov/outlooks/steo/) | 8 December 2026 |
 | Heat rates | [EIA Table 8.2](https://www.eia.gov/electricity/annual/html/epa_08_02.html) | 2025 averages |
-| FERC co-location orders | Linked in the timeline dataset | 1 November 2024 through 16 November 2026 |
 
 ## Open datasets
 
@@ -56,7 +54,6 @@ Each dataset is published as a static CSV and JSON file in [`data/`](data/), wit
 | PJM BRA clearing prices | [pjm-bra-clearing-prices.csv](data/pjm-bra-clearing-prices.csv) | [pjm-bra-clearing-prices.json](data/pjm-bra-clearing-prices.json) | RTO clearing price, cleared UCAP, and reserve margins, 2016/2017 to 2028/2029 |
 | PJM load forecast | [pjm-load-forecast.csv](data/pjm-load-forecast.csv) | [pjm-load-forecast.json](data/pjm-load-forecast.json) | RTO summer peaks and load adjustments |
 | ERCOT large loads | [ercot-large-loads.csv](data/ercot-large-loads.csv) | [ercot-large-loads.json](data/ercot-large-loads.json) | Batch Zero qualification results and tracking figures |
-| FERC/PJM timeline | [ferc-pjm-timeline.csv](data/ferc-pjm-timeline.csv) | [ferc-pjm-timeline.json](data/ferc-pjm-timeline.json) | Dated co-location orders, complaints, and filings |
 | EIA Henry Hub monthly | [eia-henry-hub-monthly.csv](data/eia-henry-hub-monthly.csv) | [eia-henry-hub-monthly.json](data/eia-henry-hub-monthly.json) | Monthly Henry Hub spot averages |
 | EIA heat rates | [eia-heat-rates.csv](data/eia-heat-rates.csv) | [eia-heat-rates.json](data/eia-heat-rates.json) | 2025 average tested heat rates by prime mover |
 | Source index | — | [sources.json](data/sources.json) | Index of primary sources and vintages |
@@ -94,7 +91,7 @@ The result is an engineering illustration for screening, not a project quote or 
 ## Repository layout
 
 ```text
-index.html              Tracker page: regional table, charts, calculator, timeline, citation
+index.html              Tracker page: regional table, charts, calculator, citation
 methodology.html        Sources, formulas, and limits
 about.html              Publisher information
 css/site.css            Turks Capital Partners trading-screen styling

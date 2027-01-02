@@ -140,6 +140,83 @@ def short_date(value):
     return f"{value.day} {value.strftime('%b')} {value.year}"
 
 
+def eia_dates(prices):
+    prices = prices or {}
+    delivery = prices.get("delivery_date") or prices.get("as_of")
+    traded = prices.get("traded_date")
+    return traded, delivery
+
+
+def eia_latest_phrase(prices):
+    traded, delivery = eia_dates(prices)
+    if traded and delivery:
+        core = (
+            f"Latest EIA daily prices (traded {short_date(traded)} "
+            f"for delivery {short_date(delivery)})"
+        )
+    elif delivery:
+        core = f"Latest EIA daily prices for delivery {short_date(delivery)}"
+    else:
+        core = "Latest EIA daily prices"
+    return (
+        core
+        + ". EIA publishes on business days; the tracker picks up each new release automatically."
+    )
+
+
+def eia_point_label(point, prices):
+    traded, delivery = eia_dates(prices)
+    if traded and delivery:
+        stamp = f"traded {short_date(traded)} for delivery {short_date(delivery)}"
+    elif delivery:
+        stamp = f"delivery {short_date(delivery)}"
+    else:
+        stamp = "latest available release"
+    return f"{point}, latest EIA daily price, {stamp}"
+
+
+def ercot_day_label(value):
+    text = str(value or "")
+    for fmt in ("%m/%d/%Y", "%Y-%m-%d"):
+        try:
+            return short_date(datetime.strptime(text[:10], fmt).strftime("%Y-%m-%d"))
+        except ValueError:
+            continue
+    return text
+
+
+def ercot_interval_label(interval):
+    text = str(interval or "").strip()
+    if text.isdigit() and len(text) == 4:
+        return f"{text[:2]}:{text[2:]}"
+    if text.isdigit() and len(text) <= 2:
+        return f"hour ending {int(text)}"
+    return text
+
+
+def ercot_market_print(row, source_url):
+    if not row or not positive(row.get("price")):
+        return None
+    if row.get("source_url") != source_url:
+        return None
+    if row.get("interval") == "EIA fallback":
+        return None
+    return row
+
+
+def ercot_print_sentence(kind, row):
+    bits = [
+        f"ERCOT {kind} HB_HOUSTON {money(row['price'])}/MWh",
+        f"operating day {ercot_day_label(row.get('oper_day'))}",
+    ]
+    interval = ercot_interval_label(row.get("interval"))
+    if interval:
+        bits.append(interval)
+    if row.get("as_of_label"):
+        bits.append(f"posted {row['as_of_label']}")
+    return ", ".join(bits) + "."
+
+
 def month_label(ym):
     year, month = ym.split("-")
     return f"{MONTHS[int(month) - 1]} {year}"
@@ -253,7 +330,21 @@ def parse_eia_prices(html):
         raise ValueError("EIA daily prices table missing Mid-Atlantic or Houston")
     if not positive(spots["Mid-Atlantic"]["power"]) or not positive(spots["Houston"]["power"]):
         raise ValueError("EIA daily prices parsed non-positive hub values")
-    return {"as_of": page_date, "spots": spots, "source_url": EIA_PRICES}
+    traded_date = None
+    close = re.search(r"(\d{1,2})/(\d{1,2})/(\d{2})\s+Close", html)
+    if close:
+        traded_date = (
+            f"20{int(close.group(3)):02d}-{int(close.group(1)):02d}-{int(close.group(2)):02d}"
+        )
+    if not page_date:
+        raise ValueError("EIA daily prices page missing a delivery date")
+    return {
+        "as_of": page_date,
+        "delivery_date": page_date,
+        "traded_date": traded_date,
+        "spots": spots,
+        "source_url": EIA_PRICES,
+    }
 
 
 def parse_hh_monthly(html):
@@ -652,7 +743,9 @@ def fmt_price(value):
     return f"{float(value):.2f}"
 
 
-def regional_from_spots(previous_rows, spots, as_of, queue, bra, load, ercot):
+def regional_from_spots(previous_rows, spots, eia_prices, queue, bra, load, ercot, ercot_dam, ercot_rt):
+    as_of = eia_prices.get("delivery_date") or eia_prices.get("as_of")
+    traded, delivery = eia_dates(eia_prices)
     by_region = {row["region"]: dict(row) for row in previous_rows}
     latest_bra = bra["rows"][-1]
     peak_2036 = next((r for r in load["rows"] if r["year"] == 2036), load["rows"][-1])
@@ -667,19 +760,35 @@ def regional_from_spots(previous_rows, spots, as_of, queue, bra, load, ercot):
             row["wholesale_power_usd_per_mwh"] = spot["power"]
         if spot and positive(spot.get("gas")):
             row["gas_usd_per_mmbtu"] = spot["gas"]
-        row["power_point"] = meta["power_point"]
-        row["gas_point"] = meta["gas_point"]
+        point_names = {
+            "PJM": ("Western Hub (PJM)", "TETCO-M3"),
+            "ERCOT": ("Houston Zone", "Houston Ship Channel"),
+            "MISO": ("Illinois Hub (MISO)", "Chicago Citygate"),
+            "SERC / Southeast": ("Entergy", "Henry Hub"),
+            "WECC": ("SP-15 (CAISO)", "SoCal Border"),
+        }
+        power_name, gas_name = point_names[meta["region"]]
+        row["power_point"] = eia_point_label(power_name, eia_prices)
+        row["gas_point"] = eia_point_label(gas_name, eia_prices)
+        if meta["region"] == "SERC / Southeast":
+            row["power_point"] += ". This is not a SERC-wide price."
         if meta["region"] == "WECC" and northern.get("power"):
-            row["power_point"] = (
-                f"SP-15 (CAISO), EIA Southern California day-ahead snapshot. "
-                f"NP-15 printed ${northern['power']:.2f}/MWh the same day."
-            )
+            row["power_point"] += f". NP-15 printed ${northern['power']:.2f}/MWh on the same EIA release."
             if northern.get("gas"):
-                row["gas_point"] = (
-                    f"SoCal Border, EIA Southern California day-ahead snapshot. "
-                    f"PG&E Citygate printed ${northern['gas']:.2f}/MMBtu the same day."
-                )
+                row["gas_point"] += f". PG&E Citygate printed ${northern['gas']:.2f}/MMBtu on the same EIA release."
+        if meta["region"] == "ERCOT":
+            extras = []
+            dam = ercot_market_print(ercot_dam, ERCOT_DAM)
+            rt = ercot_market_print(ercot_rt, ERCOT_RT)
+            if dam:
+                extras.append(ercot_print_sentence("day-ahead", dam))
+            if rt:
+                extras.append(ercot_print_sentence("real-time", rt))
+            if extras:
+                row["power_point"] += ". " + " ".join(extras)
         row["price_vintage"] = as_of
+        row["eia_traded_date"] = traded or ""
+        row["eia_delivery_date"] = delivery or ""
         by_region[meta["region"]] = row
 
     pjm = by_region["PJM"]
@@ -700,7 +809,7 @@ def regional_from_spots(previous_rows, spots, as_of, queue, bra, load, ercot):
         "This is a generation interconnection queue, not a large-load queue."
     )
     pjm["gas_context"] = (
-        f"Appalachian production sits inside the PJM footprint. EIA's {as_of} snapshot prices Mid-Atlantic gas at TETCO-M3, not at Eastern Gas South."
+        "Appalachian production sits inside the PJM footprint. The latest EIA daily prices use TETCO-M3 for Mid-Atlantic gas, not Eastern Gas South."
     )
     pjm["source_urls"] = " | ".join([EIA_PRICES, bra["latest_report_url"], load["url"], PJM_QUEUE])
 
@@ -723,16 +832,18 @@ def regional_from_spots(previous_rows, spots, as_of, queue, bra, load, ercot):
         "Batch Zero study report scheduled for 2027-10-08 in ERCOT's December 17, 2026 PUC presentation. "
         "Energization approvals for verified Base Load resumed 2026-12-18."
     )
-    ercot_row["gas_context"] = f"Permian and Gulf Coast supply. EIA's {as_of} Houston snapshot uses Houston Ship Channel, not Waha."
+    ercot_row["gas_context"] = "Permian and Gulf Coast supply. The latest EIA daily prices use Houston Ship Channel for Houston gas, not Waha."
     ercot_row["source_urls"] = " | ".join([EIA_PRICES, ERCOT_BATCH, "https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf"])
 
     spp = by_region.get("SPP", {"region": "SPP"})
     spp["market"] = "Southwest Power Pool"
     spp["wholesale_power_usd_per_mwh"] = spp.get("wholesale_power_usd_per_mwh", "")
     spp["gas_usd_per_mmbtu"] = spp.get("gas_usd_per_mmbtu", "")
-    spp["power_point"] = f"EIA's {as_of} select spot table does not publish an SPP hub."
-    spp["gas_point"] = f"EIA's {as_of} select spot table does not publish an SPP gas hub."
+    spp["power_point"] = "The latest EIA daily prices select spot table does not publish an SPP hub."
+    spp["gas_point"] = "The latest EIA daily prices select spot table does not publish an SPP gas hub."
     spp["price_vintage"] = as_of
+    spp["eia_traded_date"] = traded or ""
+    spp["eia_delivery_date"] = delivery or ""
     spp.setdefault("large_load_or_pipeline", "Not published in the cited primary sources for this vintage.")
     spp.setdefault("capacity_or_adequacy", "No SPP capacity clearing price is included in this vintage.")
     spp.setdefault("queue_or_study", "No SPP queue wait time is included in this vintage.")
@@ -776,30 +887,67 @@ def replace_marked(html, name, inner):
     return html[: i + len(start)] + "\n" + inner.strip() + "\n" + html[j:]
 
 
+def strip_timeline(html):
+    html = re.sub(
+        r"\s*<h3>FERC and PJM co-location timeline</h3>.*?</ol>",
+        "",
+        html,
+        count=1,
+        flags=re.S,
+    )
+    html = re.sub(
+        r'\s*<a class="btn secondary" href="/data/ferc-pjm-timeline\.(?:csv|json)" download>[^<]+</a>',
+        "",
+        html,
+    )
+    return html
+
+
 def render_index(html, snap):
+    html = strip_timeline(html)
     html = replace_vintage_strings(html, snap["vintage_long"], snap["vintage_short"], snap["last_updated_short"], snap["date_modified"])
     latest_bra = snap["bra"]["latest"]
     prior_bra = snap["bra"]["prior"]
     hh = snap["henry_hub"]
     spots = snap["eia_prices"]["spots"]
-    as_of = snap["eia_prices"]["as_of"]
+    as_of = snap["eia_prices"].get("delivery_date") or snap["eia_prices"]["as_of"]
+    eia_phrase = eia_latest_phrase(snap["eia_prices"])
+    traded, delivery = eia_dates(snap["eia_prices"])
+    dam = ercot_market_print(snap.get("ercot_dam"), ERCOT_DAM)
+    rt = ercot_market_print(snap.get("ercot_rt"), ERCOT_RT)
     queue = snap["queue"]
     load = snap["load"]
     ercot = snap["ercot"]
     steo = snap["steo"]
     daily = snap["henry_hub_daily"]
 
+    eia_tip = eia_phrase
+    dam_tip = ercot_print_sentence("day-ahead", dam) if dam else "ERCOT day-ahead HB_HOUSTON"
+    rt_tip = ercot_print_sentence("real-time", rt) if rt else ""
+    dam_item = ""
+    if dam:
+        dam_item = (
+            f'<span class="ticker-item" title="{dam_tip}"><span class="sym">ERCOT DAM HOU</span>'
+            f'<span class="px">{money(dam["price"])}</span><span>/MWh</span></span>'
+        )
+    rt_item = ""
+    if rt:
+        rt_item = (
+            f'<span class="ticker-item" title="{rt_tip}"><span class="sym">ERCOT RT HOU</span>'
+            f'<span class="px">{money(rt["price"])}</span><span>/MWh</span></span>'
+        )
     ticker = f"""<div class="ticker-track">
       <span class="ticker-item up"><span class="sym">PJM BRA {latest_bra['delivery_year'][2:4]}/{latest_bra['delivery_year'][-2:]}</span><span class="px">{money(latest_bra['price'])}</span><span>/MW-day</span></span>
       <span class="ticker-item"><span class="sym">PJM BRA {prior_bra['delivery_year'][2:4]}/{prior_bra['delivery_year'][-2:]}</span><span class="px">{money(prior_bra['price'])}</span></span>
       <span class="ticker-item"><span class="sym">ERCOT BZ</span><span class="px">{qty(ercot['mw'])} MW</span><span>{ercot['count']} loads</span></span>
-      <span class="ticker-item"><span class="sym">ERCOT DAM HOU</span><span class="px">{money(snap['ercot_dam']['price'])}</span><span>/MWh</span></span>
+      {dam_item}
+      {rt_item}
       <span class="ticker-item up"><span class="sym">HH {hh['latest_month_short']}</span><span class="px">{money(hh['latest_price'])}</span><span>/MMBtu</span></span>
       <span class="ticker-item"><span class="sym">HH DAILY</span><span class="px">{money(daily['price'])}</span></span>
-      <span class="ticker-item"><span class="sym">PJM WH</span><span class="px">{money(spots['Mid-Atlantic']['power'])}</span><span>/MWh</span></span>
-      <span class="ticker-item"><span class="sym">ERCOT HOU</span><span class="px">{money(spots['Houston']['power'])}</span><span>/MWh</span></span>
-      <span class="ticker-item"><span class="sym">TETCO-M3</span><span class="px">{money(spots['Mid-Atlantic']['gas'])}</span></span>
-      <span class="ticker-item"><span class="sym">HSC</span><span class="px">{money(spots['Houston']['gas'])}</span></span>
+      <span class="ticker-item" title="{eia_tip}"><span class="sym">PJM WH</span><span class="px">{money(spots['Mid-Atlantic']['power'])}</span><span>/MWh</span></span>
+      <span class="ticker-item" title="{eia_tip}"><span class="sym">ERCOT HOU</span><span class="px">{money(spots['Houston']['power'])}</span><span>/MWh</span></span>
+      <span class="ticker-item" title="{eia_tip}"><span class="sym">TETCO-M3</span><span class="px">{money(spots['Mid-Atlantic']['gas'])}</span></span>
+      <span class="ticker-item" title="{eia_tip}"><span class="sym">HSC</span><span class="px">{money(spots['Houston']['gas'])}</span></span>
       <span class="ticker-item"><span class="sym">PJM 2036 PEAK</span><span class="px">{qty(load['peak_2036'])} MW</span></span>
       <span class="ticker-item"><span class="sym">PJM QUEUE STUDY</span><span class="px">{queue['study_gw']} GW</span></span>
       <span class="ticker-item"><span class="sym">GAS GEN SHARE</span><span class="px">{int(steo['gas_share_current'])}%</span><span>EIA STEO {steo['share_year']}</span></span>
@@ -829,18 +977,28 @@ def render_index(html, snap):
         j = html.find('"', i + len(needle))
         return html[: i + len(needle)] + value + html[j:]
 
-    html = set_readout(html, "pjm", f"<strong>PJM</strong><br>Western Hub {money(spots['Mid-Atlantic']['power'])}/MWh · TETCO-M3 {money(spots['Mid-Atlantic']['gas'])}/MMBtu<br>{latest_bra['delivery_year']} BRA {money(latest_bra['price'])}/MW-day<br>Queue {short_date(queue['as_of'])}: {queue['agreements_gw']} GW with agreements, {queue['study_gw']} GW under study")
-    html = set_readout(html, "ercot", f"<strong>ERCOT</strong><br>Houston Zone {money(spots['Houston']['power'])}/MWh · Houston Ship Channel {money(spots['Houston']['gas'])}/MMBtu<br>Batch Zero qualified {qty(ercot['mw'])} MW across {ercot['count']} loads<br>ERCOT DAM HB_HOUSTON {money(snap['ercot_dam']['price'])}/MWh")
-    html = set_readout(html, "miso", f"<strong>MISO</strong><br>Illinois Hub {money(spots['Midwest']['power'])}/MWh · Chicago Citygate {money(spots['Midwest']['gas'])}/MMBtu<br>Large-load and queue figures are not published in this vintage.")
-    html = set_readout(html, "serc", f"<strong>SERC / Southeast</strong><br>Entergy snapshot {money(spots['Louisiana']['power'])}/MWh · Henry Hub {money(spots['Louisiana']['gas'])}/MMBtu<br>This is not a SERC-wide price. Large-load figures are not published in this vintage.")
+    eia_stamp = (
+        f"latest EIA daily price, traded {short_date(traded)} for delivery {short_date(delivery)}"
+        if traded and delivery
+        else "latest EIA daily price"
+    )
+    ercot_fresh = ""
+    if dam:
+        ercot_fresh += "<br>" + ercot_print_sentence("day-ahead", dam)
+    if rt:
+        ercot_fresh += "<br>" + ercot_print_sentence("real-time", rt)
+    html = set_readout(html, "pjm", f"<strong>PJM</strong><br>Western Hub {money(spots['Mid-Atlantic']['power'])}/MWh · TETCO-M3 {money(spots['Mid-Atlantic']['gas'])}/MMBtu<br>{eia_stamp}<br>{latest_bra['delivery_year']} BRA {money(latest_bra['price'])}/MW-day<br>Queue {short_date(queue['as_of'])}: {queue['agreements_gw']} GW with agreements, {queue['study_gw']} GW under study")
+    html = set_readout(html, "ercot", f"<strong>ERCOT</strong><br>Houston Zone {money(spots['Houston']['power'])}/MWh · Houston Ship Channel {money(spots['Houston']['gas'])}/MMBtu<br>{eia_stamp}<br>Batch Zero qualified {qty(ercot['mw'])} MW across {ercot['count']} loads{ercot_fresh}")
+    html = set_readout(html, "miso", f"<strong>MISO</strong><br>Illinois Hub {money(spots['Midwest']['power'])}/MWh · Chicago Citygate {money(spots['Midwest']['gas'])}/MMBtu<br>{eia_stamp}<br>Large-load and queue figures are not published in this vintage.")
+    html = set_readout(html, "serc", f"<strong>SERC / Southeast</strong><br>Entergy {money(spots['Louisiana']['power'])}/MWh · Henry Hub {money(spots['Louisiana']['gas'])}/MMBtu<br>{eia_stamp}<br>This is not a SERC-wide price. Large-load figures are not published in this vintage.")
     np15 = spots.get("Northern CA", {})
-    html = set_readout(html, "wecc", f"<strong>WECC</strong><br>SP-15 {money(spots['Southern CA']['power'])}/MWh · SoCal Border {money(spots['Southern CA']['gas'])}/MMBtu<br>NP-15 printed {money(np15.get('power') or 0)}/MWh the same day. Large-load figures are not published in this vintage.")
-    html = set_readout(html, "spp", f"<strong>SPP</strong><br>EIA’s {long_date(as_of)} select spot table does not publish an SPP hub.<br>Large-load figures are not published in this vintage.")
+    html = set_readout(html, "wecc", f"<strong>WECC</strong><br>SP-15 {money(spots['Southern CA']['power'])}/MWh · SoCal Border {money(spots['Southern CA']['gas'])}/MMBtu<br>{eia_stamp}. NP-15 printed {money(np15.get('power') or 0)}/MWh on the same EIA release. Large-load figures are not published in this vintage.")
+    html = set_readout(html, "spp", f"<strong>SPP</strong><br>The latest EIA daily prices select spot table does not publish an SPP hub.<br>Large-load figures are not published in this vintage.")
 
     readout_start = html.find('<div class="region-readout" id="regionReadout">')
     if readout_start >= 0:
         readout_end = html.find("</div>", readout_start)
-        html = html[:readout_start] + f'<div class="region-readout" id="regionReadout"><strong>ALL MARKETS</strong><br>Select a node or region key. PJM and ERCOT carry published large-load figures. Other regions show the EIA {long_date(as_of)} snapshot, or a blank where EIA published no hub.</div>' + html[readout_end + 6:]
+        html = html[:readout_start] + f'<div class="region-readout" id="regionReadout"><strong>ALL MARKETS</strong><br>Select a node or region key. PJM and ERCOT carry published large-load figures. Other regions show the latest EIA daily prices, or a blank where EIA published no hub.</div>' + html[readout_end + 6:]
 
     blotter = f"""<table class="blotter">
             <thead><tr><th>Series</th><th class="num">Print</th></tr></thead>
@@ -857,13 +1015,21 @@ def render_index(html, snap):
           </table>"""
     html = replace_marked(html, "BLOTTER", blotter)
 
-    html = html.replace(
-        "The comparison uses EIA’s 23 December 2026 day-ahead snapshot for wholesale power and gas.",
-        f"The comparison uses EIA’s {long_date(as_of)} day-ahead snapshot for wholesale power and gas.",
+    comparison = (
+        "The comparison uses the latest available EIA daily prices"
+        + (
+            f", traded {short_date(traded)} for delivery {short_date(delivery)}"
+            if traded and delivery
+            else ""
+        )
+        + ". EIA publishes on business days; the tracker picks up each new release automatically. "
+        "PJM and ERCOT rows add primary queue, forecast, and auction figures. "
+        "Where a comparable figure is not published by EIA, PJM, ERCOT, or FERC, the cell says so. "
+        "We do not fill those cells with estimates."
     )
     html = re.sub(
-        r"The comparison uses EIA’s [^<]+ day-ahead snapshot for wholesale power and gas\.",
-        f"The comparison uses EIA’s {long_date(as_of)} day-ahead snapshot for wholesale power and gas.",
+        r"<p>The comparison uses .*?</p>",
+        f"<p>{comparison}</p>",
         html,
         count=1,
     )
@@ -885,7 +1051,7 @@ def render_index(html, snap):
             "</tr>"
         )
     region_table = f"""<table id="regionTable">
-            <caption>Click a column heading to sort. Prices are EIA snapshots for delivery on {long_date(as_of)}, republished by EIA from SNL Energy.</caption>
+            <caption>Click a column heading to sort. {eia_phrase} Republished by EIA from SNL Energy.</caption>
             <thead>
               <tr>
                 <th>Region</th>
@@ -903,9 +1069,12 @@ def render_index(html, snap):
             </tbody>
           </table>"""
     html = replace_marked(html, "REGION", region_table)
+    source_label = "Latest EIA daily prices"
+    if traded and delivery:
+        source_label += f", traded {short_date(traded)} for delivery {short_date(delivery)}"
     html = re.sub(
-        r"EIA Daily Prices, [^<]+",
-        f"EIA Daily Prices, {long_date(as_of)}",
+        r"(?:EIA Daily Prices|Latest EIA daily prices), [^<]+",
+        source_label,
         html,
         count=1,
     )
@@ -1346,11 +1515,13 @@ def main():
     regional_rows = regional_from_spots(
         prev_markets.get("rows") or [],
         eia_prices["spots"],
-        eia_prices["as_of"],
+        eia_prices,
         queue,
         {"rows": bra_rows, "latest_report_url": latest_report_url},
         {"rows": load_rows, "url": load_meta.get("url")},
         {"rows": ercot_rows},
+        ercot_dam,
+        ercot_rt,
     )
 
     sources = prev_sources.get("sources") or {}
@@ -1447,7 +1618,10 @@ def main():
         {
             "dataset": "Regional power-market comparison",
             "vintage": vintage_date,
-            "price_as_of": eia_prices["as_of"],
+            "price_as_of": eia_prices.get("delivery_date") or eia_prices["as_of"],
+            "eia_traded_date": eia_prices.get("traded_date"),
+            "eia_delivery_date": eia_prices.get("delivery_date") or eia_prices["as_of"],
+            "eia_note": eia_latest_phrase(eia_prices),
             "rows": regional_rows,
             "sources": [sources["eia_daily"], sources.get("pjm_bra_latest"), sources.get("ercot_batch"), sources.get("pjm_queue")],
         },
@@ -1488,11 +1662,6 @@ def main():
         },
     )
     write_csv(DATA / "ercot-large-loads.csv", ercot_rows, list(ercot_rows[0].keys()))
-
-    timeline = load_json(DATA / "ferc-pjm-timeline.json")
-    if timeline:
-        timeline["vintage"] = vintage_date
-        write_json(DATA / "ferc-pjm-timeline.json", timeline)
 
     write_json(
         DATA / "eia-henry-hub-monthly.json",

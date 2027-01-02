@@ -176,31 +176,6 @@
       },
       {
         "@type": "Dataset",
-        "name": "FERC and PJM co-location and large-load timeline",
-        "description": "Dated FERC orders, complaints, and PJM filings on large loads co-located at generating facilities.",
-        "url": "https://data.turkscapital.com/data/ferc-pjm-timeline.json",
-        "publisher": {
-          "@id": "https://www.turkscapital.com/#organization"
-        },
-        "creator": {
-          "@id": "https://www.turkscapital.com/#organization"
-        },
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "distribution": [
-          {
-            "@type": "DataDownload",
-            "encodingFormat": "application/json",
-            "contentUrl": "https://data.turkscapital.com/data/ferc-pjm-timeline.json"
-          },
-          {
-            "@type": "DataDownload",
-            "encodingFormat": "text/csv",
-            "contentUrl": "https://data.turkscapital.com/data/ferc-pjm-timeline.csv"
-          }
-        ]
-      },
-      {
-        "@type": "Dataset",
         "name": "EIA Henry Hub monthly average spot price",
         "description": "Henry Hub monthly average natural gas spot prices from EIA, in USD per MMBtu.",
         "url": "https://data.turkscapital.com/data/eia-henry-hub-monthly.json",
@@ -312,13 +287,13 @@
 
     <h2>What the numbers are not</h2>
     <ul>
-      <li>The EIA daily snapshot is one delivery day. It is not an annual average wholesale price.</li>
+      <li>The latest EIA daily prices cover one delivery day. They are not an annual average wholesale price. EIA publishes on business days, and the tracker picks up each new release automatically.</li>
       <li>PJM’s generation interconnection queue is not a count of data-center load requests.</li>
       <li>PJM Table B-9 and Table B-9b are load adjustments. PJM identifies data-center growth in the adjusted zones. The tables also include other named adjustments, including a voltage optimization program in DOM and port electrification in PS.</li>
       <li>ERCOT’s June 2026 tracking total and the December 2026 Batch Zero qualified total measure different populations. We publish both, with dates.</li>
       <li>The calculator’s LCOE is an engineering illustration. Capital cost, operating cost, and behind-the-meter development time are user inputs.</li>
       <li>EIA Table 8.2 does not publish a fuel-cell heat rate, and it does not publish an aero-derivative-only heat rate. The simple-cycle preset uses the gas-turbine average and says so.</li>
-      <li>Eastern Gas South, Transco Zone 5, and Waha are named calculator presets. EIA’s 23 December 2026 daily snapshot does not publish those three hubs, so the calculator asks for a delivered price.</li>
+      <li>Eastern Gas South, Transco Zone 5, and Waha are named calculator presets. The latest EIA daily prices do not publish those three hubs, so the calculator asks for a delivered price.</li>
     </ul>
 
     <h2>Calculator formulas</h2>

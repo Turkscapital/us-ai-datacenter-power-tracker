@@ -130,19 +130,6 @@
       },
       {
         "@type": "Dataset",
-        "name": "FERC and PJM co-location and large-load timeline",
-        "description": "Dated FERC orders, complaints, and PJM filings on large loads co-located at generating facilities.",
-        "url": "https://data.turkscapital.com/data/ferc-pjm-timeline.json",
-        "publisher": { "@id": "https://www.turkscapital.com/#organization" },
-        "creator": { "@id": "https://www.turkscapital.com/#organization" },
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "distribution": [
-          { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://data.turkscapital.com/data/ferc-pjm-timeline.json" },
-          { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://data.turkscapital.com/data/ferc-pjm-timeline.csv" }
-        ]
-      },
-      {
-        "@type": "Dataset",
         "name": "EIA Henry Hub monthly average spot price",
         "description": "Henry Hub monthly average natural gas spot prices from EIA, in USD per MMBtu.",
         "url": "https://data.turkscapital.com/data/eia-henry-hub-monthly.json",
@@ -191,7 +178,7 @@
       <span>NY <b data-clock="America/New_York">--:--:--</b></span>
       <span>CHI <b data-clock="America/Chicago">--:--:--</b></span>
       <span>UTC <b data-clock="UTC">--:--:--</b></span>
-      <span>Last updated <b>2 Jan 2027 02:26 UTC</b></span>
+      <span>Last updated <b>2 Jan 2027 04:41 UTC</b></span>
     </div>
     <div class="status-actions">
       <button type="button" class="ghost-btn" id="fullBtn" title="Fullscreen (F)">Fullscreen</button>
@@ -204,13 +191,14 @@
       <span class="ticker-item up"><span class="sym">PJM BRA 29/30</span><span class="px">$337.83</span><span>/MW-day</span></span>
       <span class="ticker-item"><span class="sym">PJM BRA 28/29</span><span class="px">$325.00</span></span>
       <span class="ticker-item"><span class="sym">ERCOT BZ</span><span class="px">180,072 MW</span><span>344 loads</span></span>
-      <span class="ticker-item"><span class="sym">ERCOT DAM HOU</span><span class="px">$15.03</span><span>/MWh</span></span>
+      <span class="ticker-item" title="ERCOT day-ahead HB_HOUSTON $15.03/MWh, operating day 2 Jan 2027, hour ending 24, posted Jan 01, 2027 12:32."><span class="sym">ERCOT DAM HOU</span><span class="px">$15.03</span><span>/MWh</span></span>
+      <span class="ticker-item" title="ERCOT real-time HB_HOUSTON $10.44/MWh, operating day 1 Jan 2027, 22:30, posted Jan 01, 2027 22:32."><span class="sym">ERCOT RT HOU</span><span class="px">$10.44</span><span>/MWh</span></span>
       <span class="ticker-item up"><span class="sym">HH NOV26</span><span class="px">$3.03</span><span>/MMBtu</span></span>
       <span class="ticker-item"><span class="sym">HH DAILY</span><span class="px">$2.62</span></span>
-      <span class="ticker-item"><span class="sym">PJM WH</span><span class="px">$37.35</span><span>/MWh</span></span>
-      <span class="ticker-item"><span class="sym">ERCOT HOU</span><span class="px">$14.25</span><span>/MWh</span></span>
-      <span class="ticker-item"><span class="sym">TETCO-M3</span><span class="px">$1.84</span></span>
-      <span class="ticker-item"><span class="sym">HSC</span><span class="px">$1.62</span></span>
+      <span class="ticker-item" title="Latest EIA daily prices (traded 30 Dec 2026 for delivery 31 Dec 2026). EIA publishes on business days; the tracker picks up each new release automatically."><span class="sym">PJM WH</span><span class="px">$37.35</span><span>/MWh</span></span>
+      <span class="ticker-item" title="Latest EIA daily prices (traded 30 Dec 2026 for delivery 31 Dec 2026). EIA publishes on business days; the tracker picks up each new release automatically."><span class="sym">ERCOT HOU</span><span class="px">$14.25</span><span>/MWh</span></span>
+      <span class="ticker-item" title="Latest EIA daily prices (traded 30 Dec 2026 for delivery 31 Dec 2026). EIA publishes on business days; the tracker picks up each new release automatically."><span class="sym">TETCO-M3</span><span class="px">$1.84</span></span>
+      <span class="ticker-item" title="Latest EIA daily prices (traded 30 Dec 2026 for delivery 31 Dec 2026). EIA publishes on business days; the tracker picks up each new release automatically."><span class="sym">HSC</span><span class="px">$1.62</span></span>
       <span class="ticker-item"><span class="sym">PJM 2036 PEAK</span><span class="px">222,106 MW</span></span>
       <span class="ticker-item"><span class="sym">PJM QUEUE STUDY</span><span class="px">194.5 GW</span></span>
       <span class="ticker-item"><span class="sym">GAS GEN SHARE</span><span class="px">40%</span><span>EIA STEO 2026</span></span>
@@ -263,32 +251,32 @@
           <svg viewBox="0 0 960 600" role="img" aria-label="Stylized map of U.S. regional power markets with published activity nodes">
             <path class="map-grid" d="M40 80 H920 M40 160 H920 M40 240 H920 M40 320 H920 M40 400 H920 M40 480 H920 M120 40 V560 M240 40 V560 M360 40 V560 M480 40 V560 M600 40 V560 M720 40 V560 M840 40 V560"></path>
             <path class="map-land" d="M 74.2,72.0 L 75.6,116.0 L 82.6,174.0 L 78.4,232.0 L 86.8,262.0 L 105.0,284.0 L 112.1,302.0 L 131.7,348.0 L 162.5,360.0 L 180.7,390.0 L 214.4,386.0 L 266.2,414.0 L 305.5,414.0 L 329.3,404.0 L 351.7,432.0 L 377.0,460.6 L 400.8,444.0 L 427.4,490.0 L 456.9,522.0 L 461.1,520.0 L 456.9,484.0 L 470.9,472.0 L 494.7,454.0 L 507.3,446.0 L 546.6,456.0 L 571.8,460.0 L 588.6,436.0 L 630.7,446.0 L 644.7,438.0 L 662.9,480.0 L 675.5,538.0 L 699.4,536.0 L 699.4,504.0 L 693.8,470.0 L 682.5,426.0 L 686.8,410.0 L 689.6,398.0 L 714.8,376.0 L 730.2,360.0 L 756.8,340.0 L 763.8,328.0 L 758.2,302.0 L 770.9,272.0 L 772.3,260.0 L 784.9,230.0 L 789.1,220.0 L 814.3,214.0 L 840.9,206.0 L 842.3,200.0 L 829.7,182.0 L 840.9,166.0 L 857.8,154.0 L 883.0,144.0 L 883.0,136.0 L 871.8,98.0 L 852.2,92.0 L 819.9,140.0 L 775.1,140.0 L 745.6,168.0 L 714.8,174.0 L 714.8,184.0 L 665.7,206.0 L 657.3,194.0 L 667.1,180.0 L 665.7,134.0 L 644.7,110.0 L 633.5,104.0 L 609.7,110.0 L 588.6,80.0 L 567.6,80.0 L 539.6,78.0 L 496.1,60.0 L 487.7,60.0 L 487.7,52.0 L 98.0,60.0 L 74.2,72.0 Z"></path>
-            <g class="node hot" data-region="pjm" data-readout="<strong>PJM</strong><br>Western Hub $37.35/MWh · TETCO-M3 $1.84/MMBtu<br>2029/2030 BRA $337.83/MW-day<br>Queue 18 Nov 2026: 47.5 GW with agreements, 194.5 GW under study">
+            <g class="node hot" data-region="pjm" data-readout="<strong>PJM</strong><br>Western Hub $37.35/MWh · TETCO-M3 $1.84/MMBtu<br>latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026<br>2029/2030 BRA $337.83/MW-day<br>Queue 18 Nov 2026: 47.5 GW with agreements, 194.5 GW under study">
               <circle class="ring" cx="769" cy="241" r="10"></circle>
               <circle class="core" cx="769" cy="241" r="6"></circle>
               <text x="781" y="237">PJM</text>
             </g>
-            <g class="node hot" data-region="ercot" data-readout="<strong>ERCOT</strong><br>Houston Zone $14.25/MWh · Houston Ship Channel $1.62/MMBtu<br>Batch Zero qualified 180,072 MW across 344 loads<br>ERCOT DAM HB_HOUSTON $15.03/MWh">
+            <g class="node hot" data-region="ercot" data-readout="<strong>ERCOT</strong><br>Houston Zone $14.25/MWh · Houston Ship Channel $1.62/MMBtu<br>latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026<br>Batch Zero qualified 180,072 MW across 344 loads<br>ERCOT day-ahead HB_HOUSTON $15.03/MWh, operating day 2 Jan 2027, hour ending 24, posted Jan 01, 2027 12:32.<br>ERCOT real-time HB_HOUSTON $10.44/MWh, operating day 1 Jan 2027, 22:30, posted Jan 01, 2027 22:32.">
               <circle class="ring" cx="485" cy="445" r="10"></circle>
               <circle class="core" cx="485" cy="445" r="6"></circle>
               <text x="497" y="441">ERCOT</text>
             </g>
-            <g class="node" data-region="miso" data-readout="<strong>MISO</strong><br>Illinois Hub $24.62/MWh · Chicago Citygate $1.90/MMBtu<br>Large-load and queue figures are not published in this vintage.">
+            <g class="node" data-region="miso" data-readout="<strong>MISO</strong><br>Illinois Hub $24.62/MWh · Chicago Citygate $1.90/MMBtu<br>latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026<br>Large-load and queue figures are not published in this vintage.">
               <circle class="ring" cx="594" cy="202" r="9"></circle>
               <circle class="core" cx="594" cy="202" r="5"></circle>
               <text x="606" y="198">MISO</text>
             </g>
-            <g class="node" data-region="serc" data-readout="<strong>SERC / Southeast</strong><br>Entergy snapshot $17.50/MWh · Henry Hub $2.61/MMBtu<br>This is not a SERC-wide price. Large-load figures are not published in this vintage.">
+            <g class="node" data-region="serc" data-readout="<strong>SERC / Southeast</strong><br>Entergy $17.50/MWh · Henry Hub $2.61/MMBtu<br>latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026<br>This is not a SERC-wide price. Large-load figures are not published in this vintage.">
               <circle class="ring" cx="639" cy="365" r="9"></circle>
               <circle class="core" cx="639" cy="365" r="5"></circle>
               <text x="651" y="361">SERC</text>
             </g>
-            <g class="node" data-region="wecc" data-readout="<strong>WECC</strong><br>SP-15 $39.03/MWh · SoCal Border $2.39/MMBtu<br>NP-15 printed $48.06/MWh the same day. Large-load figures are not published in this vintage.">
+            <g class="node" data-region="wecc" data-readout="<strong>WECC</strong><br>SP-15 $39.03/MWh · SoCal Border $2.39/MMBtu<br>latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026. NP-15 printed $48.06/MWh on the same EIA release. Large-load figures are not published in this vintage.">
               <circle class="ring" cx="165" cy="359" r="9"></circle>
               <circle class="core" cx="165" cy="359" r="5"></circle>
               <text x="177" y="355">WECC</text>
             </g>
-            <g class="node" data-region="spp" data-readout="<strong>SPP</strong><br>EIA’s 31 December 2026 select spot table does not publish an SPP hub.<br>Large-load figures are not published in this vintage.">
+            <g class="node" data-region="spp" data-readout="<strong>SPP</strong><br>The latest EIA daily prices select spot table does not publish an SPP hub.<br>Large-load figures are not published in this vintage.">
               <circle class="ring" cx="455" cy="331" r="9"></circle>
               <circle class="core" cx="455" cy="331" r="5"></circle>
               <text x="467" y="327">SPP</text>
@@ -303,7 +291,7 @@
             <button type="button" data-region-btn="wecc" aria-pressed="false">WECC</button>
             <button type="button" data-region-btn="spp" aria-pressed="false">SPP</button>
           </div>
-          <div class="region-readout" id="regionReadout"><strong>ALL MARKETS</strong><br>Select a node or region key. PJM and ERCOT carry published large-load figures. Other regions show the EIA 31 December 2026 snapshot, or a blank where EIA published no hub.</div>
+          <div class="region-readout" id="regionReadout"><strong>ALL MARKETS</strong><br>Select a node or region key. PJM and ERCOT carry published large-load figures. Other regions show the latest EIA daily prices, or a blank where EIA published no hub.</div>
         </div>
         <div class="panel-card">
           <div class="panel-head">
@@ -356,7 +344,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>U.S. regional grid and data center power markets</h2>
-          <p>The comparison uses EIA’s 31 December 2026 day-ahead snapshot for wholesale power and gas. PJM and ERCOT rows add primary queue, forecast, and auction figures. Where a comparable figure is not published by EIA, PJM, ERCOT, or FERC, the cell says so. We do not fill those cells with estimates.</p>
+          <p>The comparison uses the latest available EIA daily prices, traded 30 Dec 2026 for delivery 31 Dec 2026. EIA publishes on business days; the tracker picks up each new release automatically. PJM and ERCOT rows add primary queue, forecast, and auction figures. Where a comparable figure is not published by EIA, PJM, ERCOT, or FERC, the cell says so. We do not fill those cells with estimates.</p>
         </div>
         <div class="toolbar">
           <label>Filter regions
@@ -368,7 +356,7 @@
         <div class="table-wrap">
           <!-- LIVE:REGION -->
 <table id="regionTable">
-            <caption>Click a column heading to sort. Prices are EIA snapshots for delivery on 31 December 2026, republished by EIA from SNL Energy.</caption>
+            <caption>Click a column heading to sort. Latest EIA daily prices (traded 30 Dec 2026 for delivery 31 Dec 2026). EIA publishes on business days; the tracker picks up each new release automatically. Republished by EIA from SNL Energy.</caption>
             <thead>
               <tr>
                 <th>Region</th>
@@ -382,12 +370,12 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>PJM</td><td class="num">37.35</td><td>Western Hub (PJM), EIA Mid-Atlantic day-ahead snapshot</td><td class="num">1.84</td><td>TETCO-M3, EIA Mid-Atlantic day-ahead snapshot</td><td>2026 forecast summer peak 156,373 MW in 2026 and 183,008 MW in 2030. Table B-9b total load associated with adjustments: 11,469 MW in 2026 and 38,805 MW in 2030.</td><td>2029/2030 BRA RTO clearing price $337.83/MW-day. RPM installed reserve margin 7.1%.</td><td>Generation queue as of 2026-11-18: 430 projects and 47.5 GW with agreements; 801 projects and 194.5 GW under study. Published cycle duration about 690 days. This is a generation interconnection queue, not a large-load queue.</td></tr><tr><td>ERCOT</td><td class="num">14.25</td><td>Houston Zone, EIA Houston day-ahead snapshot</td><td class="num">1.62</td><td>Houston Ship Channel, EIA Houston day-ahead snapshot</td><td>Batch Zero verification as of 2026-12-10: 344 large loads and 180,072 MW qualified; 18 loads and 11,237 MW disqualified. June 2026 tracking cited in July 29, 2026 Senate testimony: about 474 GW of large loads, of which data centers were 420,812 MW (90.2%).</td><td>ERCOT does not operate a PJM-style capacity auction. Adequacy is an energy-market and reserve question.</td><td>Batch Zero study report scheduled for 2027-10-08 in ERCOT's December 17, 2026 PUC presentation. Energization approvals for verified Base Load resumed 2026-12-18.</td></tr><tr><td>MISO</td><td class="num">24.62</td><td>Illinois Hub (MISO), EIA Midwest day-ahead snapshot</td><td class="num">1.90</td><td>Chicago Citygate, EIA Midwest day-ahead snapshot</td><td>Not published in the cited primary sources for this vintage.</td><td>No MISO capacity auction clearing price is included in this vintage.</td><td>No MISO interconnection-queue wait time is included in this vintage.</td></tr><tr><td>SERC / Southeast</td><td class="num">17.50</td><td>Entergy, EIA Louisiana day-ahead snapshot. This is not a SERC-wide price.</td><td class="num">2.61</td><td>Henry Hub, EIA Louisiana day-ahead snapshot</td><td>Not published in the cited primary sources for this vintage.</td><td>No single SERC capacity clearing price is published on the cited EIA, PJM, ERCOT, or FERC pages.</td><td>No SERC-wide queue wait time is included in this vintage.</td></tr><tr><td>WECC</td><td class="num">39.03</td><td>SP-15 (CAISO), EIA Southern California day-ahead snapshot. NP-15 printed $48.06/MWh the same day.</td><td class="num">2.39</td><td>SoCal Border, EIA Southern California day-ahead snapshot. PG&E Citygate printed $3.08/MMBtu the same day.</td><td>Not published in the cited primary sources for this vintage.</td><td>No WECC-wide capacity clearing price is included in this vintage.</td><td>No WECC-wide queue wait time is included in this vintage.</td></tr><tr><td>SPP</td><td class="num">—</td><td>EIA's 2026-12-31 select spot table does not publish an SPP hub.</td><td class="num">—</td><td>EIA's 2026-12-31 select spot table does not publish an SPP gas hub.</td><td>Not published in the cited primary sources for this vintage.</td><td>No SPP capacity clearing price is included in this vintage.</td><td>No SPP queue wait time is included in this vintage.</td></tr>
+              <tr><td>PJM</td><td class="num">37.35</td><td>Western Hub (PJM), latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026</td><td class="num">1.84</td><td>TETCO-M3, latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026</td><td>2026 forecast summer peak 156,373 MW in 2026 and 183,008 MW in 2030. Table B-9b total load associated with adjustments: 11,469 MW in 2026 and 38,805 MW in 2030.</td><td>2029/2030 BRA RTO clearing price $337.83/MW-day. RPM installed reserve margin 7.1%.</td><td>Generation queue as of 2026-11-18: 430 projects and 47.5 GW with agreements; 801 projects and 194.5 GW under study. Published cycle duration about 690 days. This is a generation interconnection queue, not a large-load queue.</td></tr><tr><td>ERCOT</td><td class="num">14.25</td><td>Houston Zone, latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026. ERCOT day-ahead HB_HOUSTON $15.03/MWh, operating day 2 Jan 2027, hour ending 24, posted Jan 01, 2027 12:32. ERCOT real-time HB_HOUSTON $10.44/MWh, operating day 1 Jan 2027, 22:30, posted Jan 01, 2027 22:32.</td><td class="num">1.62</td><td>Houston Ship Channel, latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026</td><td>Batch Zero verification as of 2026-12-10: 344 large loads and 180,072 MW qualified; 18 loads and 11,237 MW disqualified. June 2026 tracking cited in July 29, 2026 Senate testimony: about 474 GW of large loads, of which data centers were 420,812 MW (90.2%).</td><td>ERCOT does not operate a PJM-style capacity auction. Adequacy is an energy-market and reserve question.</td><td>Batch Zero study report scheduled for 2027-10-08 in ERCOT's December 17, 2026 PUC presentation. Energization approvals for verified Base Load resumed 2026-12-18.</td></tr><tr><td>MISO</td><td class="num">24.62</td><td>Illinois Hub (MISO), latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026</td><td class="num">1.90</td><td>Chicago Citygate, latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026</td><td>Not published in the cited primary sources for this vintage.</td><td>No MISO capacity auction clearing price is included in this vintage.</td><td>No MISO interconnection-queue wait time is included in this vintage.</td></tr><tr><td>SERC / Southeast</td><td class="num">17.50</td><td>Entergy, latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026. This is not a SERC-wide price.</td><td class="num">2.61</td><td>Henry Hub, latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026</td><td>Not published in the cited primary sources for this vintage.</td><td>No single SERC capacity clearing price is published on the cited EIA, PJM, ERCOT, or FERC pages.</td><td>No SERC-wide queue wait time is included in this vintage.</td></tr><tr><td>WECC</td><td class="num">39.03</td><td>SP-15 (CAISO), latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026. NP-15 printed $48.06/MWh on the same EIA release.</td><td class="num">2.39</td><td>SoCal Border, latest EIA daily price, traded 30 Dec 2026 for delivery 31 Dec 2026. PG&E Citygate printed $3.08/MMBtu on the same EIA release.</td><td>Not published in the cited primary sources for this vintage.</td><td>No WECC-wide capacity clearing price is included in this vintage.</td><td>No WECC-wide queue wait time is included in this vintage.</td></tr><tr><td>SPP</td><td class="num">—</td><td>The latest EIA daily prices select spot table does not publish an SPP hub.</td><td class="num">—</td><td>The latest EIA daily prices select spot table does not publish an SPP gas hub.</td><td>Not published in the cited primary sources for this vintage.</td><td>No SPP capacity clearing price is included in this vintage.</td><td>No SPP queue wait time is included in this vintage.</td></tr>
             </tbody>
           </table>
 <!-- /LIVE:REGION -->
         </div>
-        <p class="note">Sources: <a href="https://www.eia.gov/TodayinEnergy/prices.php">EIA Daily Prices, 31 December 2026</a>; <a href="https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf">PJM 2029/2030 BRA Report</a>; <a href="https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx">PJM 2026 load forecast tables</a>; <a href="https://www.pjm.com/-/media/DotCom/planning/services-requests/interconnection-state-level-statistics.pdf">PJM queue statistics, 18 November 2026</a>; <a href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf">ERCOT Batch Zero report, 10 December 2026</a>; <a href="https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf">ERCOT Senate testimony, 29 July 2026</a>.</p>
+        <p class="note">Sources: <a href="https://www.eia.gov/TodayinEnergy/prices.php">Latest EIA daily prices, traded 30 Dec 2026 for delivery 31 Dec 2026</a>; <a href="https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf">PJM 2029/2030 BRA Report</a>; <a href="https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx">PJM 2026 load forecast tables</a>; <a href="https://www.pjm.com/-/media/DotCom/planning/services-requests/interconnection-state-level-statistics.pdf">PJM queue statistics, 18 November 2026</a>; <a href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf">ERCOT Batch Zero report, 10 December 2026</a>; <a href="https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf">ERCOT Senate testimony, 29 July 2026</a>.</p>
 
         <h3>PJM summer peak forecast and large-load adjustments</h3>
         <p>PJM’s 2026 Long-Term Load Forecast, posted 14 January 2026, projects summer peak growth of 3.6% a year over ten years. Table B-9, updated 6 February 2026, reports adjustments above embedded load. Table B-9b reports total load associated with those adjustments. PJM identifies data-center growth as the reason for adjustments in the listed zones. The tables are large-load adjustments, and they are the published series we use.</p>
@@ -583,23 +571,6 @@
 <!-- /LIVE:HH -->
         </div>
 
-        <h3>FERC and PJM co-location timeline</h3>
-        <div class="links">
-          <a class="btn secondary" href="/data/ferc-pjm-timeline.csv" download>Download CSV</a>
-          <a class="btn secondary" href="/data/ferc-pjm-timeline.json" download>Download JSON</a>
-        </div>
-        <ol class="timeline">
-          <li><time datetime="2024-11-01">1 Nov 2024</time><div>FERC rejected amendments to the Susquehanna interconnection service agreement that would have raised co-located load from 300 MW to 480 MW. Docket ER24-2172. <a href="https://www.ferc.gov/sites/default/files/2024-11/20241101-3061_er24-2172-000.pdf">Order</a>. The same day, FERC held a technical conference on co-located large loads in Docket AD24-11.</div></li>
-          <li><time datetime="2024-11-22">22 Nov 2024</time><div>Constellation filed a complaint in Docket EL25-20, arguing that the PJM tariff lacked rules for generators serving co-located load. <a href="https://www.ferc.gov/sites/default/files/2025-02/EL25-49-000.pdf">Show-cause order, which recites the complaint</a>.</div></li>
-          <li><time datetime="2025-02-20">20 Feb 2025</time><div>FERC instituted a Section 206 show-cause proceeding in EL25-49 and consolidated it with AD24-11 and EL25-20. <a href="https://www.ferc.gov/news-events/news/ferc-orders-action-co-location-issues-related-data-centers-running-ai">FERC notice</a>.</div></li>
-          <li><time datetime="2025-12-18">18 Dec 2025</time><div>FERC found PJM’s tariff unjust and unreasonable for co-located load, directed new transmission services, and found the behind-the-meter generation rules no longer just and reasonable. <a href="https://www.ferc.gov/news-events/news/fact-sheet-ferc-directs-nations-largest-grid-operator-create-new-rules-embrace">FERC fact sheet</a>.</div></li>
-          <li><time datetime="2026-02-23">23 Feb 2026</time><div>PJM filed its compliance proposal for Firm Contract Demand and Non-Firm Contract Demand transmission service. <a href="https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20260223-el25-49-000.pdf">PJM filing</a>.</div></li>
-          <li><time datetime="2026-06-18">18 Jun 2026</time><div>FERC accepted the compliance filing in part, set terms for Interim NITS and contract-demand service, and directed further compliance filings. <a href="https://www.ferc.gov/sites/default/files/2026-06/EL25-49-002_0.pdf">FERC order</a>.</div></li>
-          <li><time datetime="2026-08-17">17 Aug 2026</time><div>PJM submitted a partial compliance filing, including Interim NITS provisions with a proposed effective date of 1 July 2028. <a href="https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9832/20260817-er26-1479-002.pdf">PJM filing</a>.</div></li>
-          <li><time datetime="2026-11-16">16 Nov 2026</time><div>PJM filed ER27-531, including Contract Demand Transmission Service, and requested a 16 March 2027 effective date for specified co-location provisions. <a href="https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9997/20261116-er27-531-000.pdf">PJM filing</a>.</div></li>
-          <li><time datetime="2026-12-10">10 Dec 2026</time><div>ERCOT reported 344 Batch Zero large loads and 180,072 MW qualified. <a href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf">ERCOT report</a>.</div></li>
-          <li><time datetime="2026-12-18">18 Dec 2026</time><div>ERCOT resumed approval-to-energize processing for verified Base Load large loads. <a href="https://www.ercot.com/services/comm/mkt_notices/M-E121826-01">Market notice</a>.</div></li>
-        </ol>
       </div>
     </section>
 
@@ -624,8 +595,6 @@
           <a class="btn secondary" href="/data/pjm-load-forecast.json" download>Load forecast JSON</a>
           <a class="btn secondary" href="/data/ercot-large-loads.csv" download>ERCOT CSV</a>
           <a class="btn secondary" href="/data/ercot-large-loads.json" download>ERCOT JSON</a>
-          <a class="btn secondary" href="/data/ferc-pjm-timeline.csv" download>Timeline CSV</a>
-          <a class="btn secondary" href="/data/ferc-pjm-timeline.json" download>Timeline JSON</a>
           <a class="btn secondary" href="/data/eia-henry-hub-monthly.csv" download>Henry Hub CSV</a>
           <a class="btn secondary" href="/data/eia-henry-hub-monthly.json" download>Henry Hub JSON</a>
           <a class="btn secondary" href="/data/eia-heat-rates.csv" download>Heat rates CSV</a>
