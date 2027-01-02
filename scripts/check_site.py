@@ -77,7 +77,7 @@ def main():
         raise SystemExit("homepage H1 missing")
     if "Underwriting natural gas-powered digital infrastructure. Clearing prices and queue stats from EIA, PJM, ERCOT, or FERC." not in index:
         raise SystemExit("homepage intro missing")
-    if '<p class="meta">Published by Turks Capital Partners.</p>' not in index:
+    if '<p class="meta">Published by <a href="https://www.turkscapital.com">Turks Capital Partners</a>.</p>' not in index:
         raise SystemExit("homepage byline missing")
     if "We publish this tracker so energy journalists" in index:
         raise SystemExit("old homepage intro remains")
